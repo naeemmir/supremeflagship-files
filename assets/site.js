@@ -128,7 +128,7 @@ function send(kind,extra){var now=Date.now();if(last[kind]&&now-last[kind]<3000)
  var p={content_name:extra||kind};
  var map={whatsapp:['Contact','contact','Contact'],call:['Contact','contact','Contact'],visit:['Schedule','book_appointment','SubmitForm'],trial:['Lead','generate_lead','SubmitForm'],order:['Lead','begin_checkout','PlaceAnOrder']}[kind];if(!map)return;
  try{if(window.fbq)fbq('track',map[0],p)}catch(e){}
- try{if(window.gtag)gtag('event',map[1],{event_category:kind,event_label:extra||kind})}catch(e){}
+ try{if(window.gtag){gtag('event',map[1],{event_category:kind,event_label:extra||kind});var L={whatsapp:'wEZtCJT_scodEMqcxadF',call:'E-BdCJf_scodEMqcxadF',visit:'svn9CJr_scodEMqcxadF',trial:'8rm7CJ3_scodEMqcxadF',order:'uGylCKD_scodEMqcxadF'}[kind];if(L)gtag('event','conversion',{send_to:'AW-18604969546/'+L})}}catch(e){}
  try{if(window.ttq)ttq.track(map[2],{content_name:extra||kind})}catch(e){}
  try{(window.__sfEvents=window.__sfEvents||[]).push(kind)}catch(e){}}
 function page(){var p=location.pathname;return p.indexOf('/book-a-visit')===0?'visit':p.indexOf('/try-at-home')===0?'trial':(p.indexOf('/cart')===0||p.indexOf('/checkout')===0)?'order':''}
