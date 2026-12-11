@@ -137,3 +137,6 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 var oo=window.open;if(oo)window.open=function(u){try{if(/wa\.me|whatsapp/i.test(String(u||''))){var k=page();if(k==='visit')send('visit','Book a Visit');else if(!k)send('whatsapp','WhatsApp tap')}}catch(e){}return oo.apply(window,arguments)};
 var of=window.fetch;if(of)window.fetch=function(u,o){try{var s=String(u&&u.url||u),me=String(o&&o.method||'GET').toUpperCase();if(me==='POST'){if(/slots\.php/.test(s))send('trial','Try at Home booking');else if(/\/api\/order\.php/.test(s))send('order','Cart order')}}catch(e){}return of.apply(this,arguments)};
 }catch(e){}})();
+
+/* Main-page tag for Google: always https://supremeflagship.com/<page> (added 11 Dec 2026) */
+(function(){try{if(document.querySelector('link[rel="canonical"]'))return;var p=location.pathname.replace(/index\.html$/,'');var l=document.createElement('link');l.rel='canonical';l.href='https://supremeflagship.com'+p;document.head.appendChild(l)}catch(e){}})();
