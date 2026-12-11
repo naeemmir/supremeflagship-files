@@ -117,3 +117,23 @@ document.body.appendChild(o);requestAnimationFrame(function(){requestAnimationFr
 /* Whole pictures, same size, no slicing */
 (function(){try{var s=document.createElement('style');s.textContent="img.art-hero{aspect-ratio:1/1!important;width:min(100%,460px)!important;height:auto!important;max-height:none!important;display:block!important;margin-left:auto!important;margin-right:auto!important;object-fit:contain!important;background:#fff}.art-mc img,.sg-card img{aspect-ratio:1/1!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;background:#fff}";(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /* Discount labels follow the real prices */(function(){function n(t){var m=(t||'').replace(/[^0-9]/g,'');return m?+m:0}function fix(){var L=document.querySelectorAll('.off');for(var k=0;k<L.length;k++){var o=L[k],e=o,b=null,s=null;for(var i=0;i<6&&e;i++){e=e.parentElement;if(!e)break;b=e.querySelector('#price')||e.querySelector('b');s=e.querySelector('#reg')||e.querySelector('s');if(b&&s&&/Rs/.test(b.textContent)&&/Rs/.test(s.textContent))break;b=s=null}if(b&&s){var p=n(b.textContent),r=n(s.textContent);if(p&&r>p){var t=Math.round((1-p/r)*100)+'% off';if(o.textContent!==t)o.textContent=t}}}}if(document.readyState!=='loading')fix();else document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',function(){fix();var pr=document.getElementById('price');if(pr&&window.MutationObserver)new MutationObserver(function(){setTimeout(fix,0)}).observe(pr,{childList:true,characterData:true,subtree:true})})})();
+
+/* Ad tracking: TikTok pixel + counts for WhatsApp, calls, bookings, Try at Home, orders (added 11 Dec 2026) */
+(function(){try{
+if(location.pathname.indexOf('/owner-desk-k7q9')===0||window.__sfTrack)return;window.__sfTrack=1;
+!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=r;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=r+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load('DCE3EBRC77U22OPTEE90');ttq.page();}(window,document,'ttq');
+var m=location.pathname.match(/\/products\/([^\/]+)/);if(m)try{ttq.track('ViewContent',{content_id:m[1],content_type:'product'})}catch(e){}
+var last={};
+function send(kind,extra){var now=Date.now();if(last[kind]&&now-last[kind]<3000)return;last[kind]=now;
+ var p={content_name:extra||kind};
+ var map={whatsapp:['Contact','contact','Contact'],call:['Contact','contact','Contact'],visit:['Schedule','book_appointment','SubmitForm'],trial:['Lead','generate_lead','SubmitForm'],order:['Lead','begin_checkout','PlaceAnOrder']}[kind];if(!map)return;
+ try{if(window.fbq)fbq('track',map[0],p)}catch(e){}
+ try{if(window.gtag)gtag('event',map[1],{event_category:kind,event_label:extra||kind})}catch(e){}
+ try{if(window.ttq)ttq.track(map[2],{content_name:extra||kind})}catch(e){}
+ try{(window.__sfEvents=window.__sfEvents||[]).push(kind)}catch(e){}}
+function page(){var p=location.pathname;return p.indexOf('/book-a-visit')===0?'visit':p.indexOf('/try-at-home')===0?'trial':(p.indexOf('/cart')===0||p.indexOf('/checkout')===0)?'order':''}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+ if(/^tel:/i.test(h))send('call','Call tap');else if(/wa\.me|whatsapp\.com/i.test(h)&&!page())send('whatsapp','WhatsApp tap')},true);
+var oo=window.open;if(oo)window.open=function(u){try{if(/wa\.me|whatsapp/i.test(String(u||''))){var k=page();if(k==='visit')send('visit','Book a Visit');else if(!k)send('whatsapp','WhatsApp tap')}}catch(e){}return oo.apply(window,arguments)};
+var of=window.fetch;if(of)window.fetch=function(u,o){try{var s=String(u&&u.url||u),me=String(o&&o.method||'GET').toUpperCase();if(me==='POST'){if(/slots\.php/.test(s))send('trial','Try at Home booking');else if(/\/api\/order\.php/.test(s))send('order','Cart order')}}catch(e){}return of.apply(this,arguments)};
+}catch(e){}})();
