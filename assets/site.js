@@ -79,7 +79,7 @@ var mo=new MutationObserver(function(){place()});function run(){place();mo.obser
 (function(){try{if(location.pathname.indexOf('/owner-desk-k7q9')===0)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1881053866652661');fbq('track','PageView');var m=location.pathname.match(/^\/products\/([^\/]+)\/?$/);if(m){fbq('track','ViewContent',{content_ids:[m[1]],content_type:'product'})}}catch(e){}})();
 
 /* Wedding season popup - flagship post style */
-(function(){try{if(new Date()>=new Date('2027-01-01T00:00:00+05:00'))return;var P=location.pathname;if(P.indexOf('/owner-desk')>-1||P.indexOf('/api/')>-1)return;if(sessionStorage.getItem('wed11'))return;}catch(e){}
+(function(){try{if(new Date()>=new Date('2027-01-01T00:00:00+05:00'))return;var P=location.pathname;if(P.indexOf('/owner-desk')>-1||P.indexOf('/api/')>-1)return;if(sessionStorage.getItem('wed12'))return;}catch(e){}
 setTimeout(function(){
 var st=document.createElement('style');st.textContent='.wd-o{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(3,12,35,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s}.wd-o.on{opacity:1}'+
 '.wd-c{position:relative;width:min(92vw,420px);max-height:94vh;overflow:auto;border-radius:22px;background:radial-gradient(130% 70% at 50% 40%,#1a4fae 0%,#0c2f72 45%,#061a45 85%);box-shadow:0 0 0 1.5px rgba(232,196,110,.9),0 0 0 7px rgba(232,196,110,.12),0 40px 90px rgba(0,0,0,.6);transform:scale(.9) translateY(14px);transition:transform .6s cubic-bezier(.2,.9,.25,1.15);font-family:Inter,Jost,Arial,sans-serif;text-align:center;color:#fff}.wd-o.on .wd-c{transform:none}'+
@@ -91,18 +91,18 @@ var st=document.createElement('style');st.textContent='.wd-o{position:fixed;inse
 '.wd-b{display:flex;gap:9px;padding:14px 16px 18px}.wd-b a{flex:1;padding:12px 6px;border-radius:40px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}.wd-s{background:linear-gradient(135deg,#f6e2a4,#c9a45c);color:#0b1f44}.wd-w{border:1.5px solid #e8c46e;color:#f3e2b8}'+
 '.wd-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1.5px solid #c9a45c;background:#fff;color:#0b1f44;font:600 21px/28px Arial;cursor:pointer;z-index:2}';
 document.head.appendChild(st);
-var o=document.createElement('div');o.className='wd-o';o.setAttribute('role','dialog');o.setAttribute('aria-label','Wedding Season Sale up to 40% off');
+var o=document.createElement('div');o.className='wd-o';o.setAttribute('role','dialog');o.setAttribute('aria-label','Wedding Season Sale up to 60% off');
 o.innerHTML='<div class="wd-c"><button class="wd-x" aria-label="Close">&times;</button>'+
 '<div class="wd-top"><img class="wd-sf" src="/assets/logo.svg" alt="Diamond SupremeFoam"><div class="wd-gl"></div><img class="wd-fw" src="/assets/flagship-wordmark.svg?v1" alt="Flagship Store Jail Road"></div>'+
 '<div class="wd-ws">Wedding Season</div>'+
-'<div class="wd-off"><small class="wd-u">UP TO</small><span><i style="font-style:normal">40%</i> OFF</span></div>'+
+'<div class="wd-off"><small class="wd-u">UP TO</small><span><i style="font-style:normal">60%</i> OFF</span></div>'+
 '<div class="wd-ph"><img src="/images/plush-soft-mattress-01.jpg" alt="DolceVita Plush Soft"></div>'+
-'<div class="wd-sub"><b>Up to 40% off</b> on DolceVita &amp; Diamond SupremeFoam<br>At our Jail Road showroom &middot; Company warranty &middot; Free delivery in Lahore</div>'+
+'<div class="wd-sub"><b>Up to 60% off</b> on DolceVita &amp; Diamond SupremeFoam<br>At our Jail Road showroom &middot; Company warranty &middot; Free delivery all over Pakistan</div>'+
 '<div class="wd-b"><a class="wd-s" href="/">Shop now</a><a class="wd-w" target="_blank" rel="noopener" href="https://wa.me/923290088671?text='+encodeURIComponent('Assalam o Alaikum! I want the Wedding Season discount .')+'">WhatsApp us</a></div></div>';
-function cl(){try{sessionStorage.setItem('wed11','1')}catch(e){}o.classList.remove('on');setTimeout(function(){o.remove()},450)}
+function cl(){try{sessionStorage.setItem('wed12','1')}catch(e){}o.classList.remove('on');setTimeout(function(){o.remove()},450)}
 o.addEventListener('click',function(e){if(e.target===o||e.target.classList.contains('wd-x'))cl()});
 o.querySelector('.wd-s').addEventListener('click',function(e){cl();if(location.pathname==='/'||location.pathname==='/index.html'){e.preventDefault()}});
-o.querySelector('.wd-w').addEventListener('click',function(){try{sessionStorage.setItem('wed11','1')}catch(e){}});
+o.querySelector('.wd-w').addEventListener('click',function(){try{sessionStorage.setItem('wed12','1')}catch(e){}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
 document.body.appendChild(o);requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('on')})})
 },1200)})();
