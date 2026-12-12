@@ -144,3 +144,6 @@ var of=window.fetch;if(of)window.fetch=function(u,o){try{var s=String(u&&u.url||
 
 /* v75: search really hides cards; on the furniture page also hides empty category sections */
 (function(){try{document.head.insertAdjacentHTML('beforeend','<style>.card[hidden],section[data-cat][hidden]{display:none!important}</style>');var q=document.getElementById('q');if(!q)return;q.addEventListener('input',function(){document.querySelectorAll('section[data-cat]').forEach(function(s){s.hidden=!s.querySelector('.card:not([hidden])')})})}catch(e){}})();
+
+/* v76: Sofa Cum Beds and Recliners have their own menu buttons (added on older pages that do not have them yet) */
+(function(){try{var n=document.querySelector('nav.main');if(!n||n.querySelector('a[href$="sofa-cum-beds/"]'))return;var f=[].slice.call(n.querySelectorAll('a')).filter(function(a){return /furniture\/$/.test(a.getAttribute('href'))})[0];if(!f)return;var b=f.getAttribute('href').replace(/furniture\/$/,'');var p=location.pathname;f.insertAdjacentHTML('afterend','<a href="'+b+'sofa-cum-beds/"'+(/\/sofa-cum-beds\//.test(p)?' aria-current="page"':'')+'>Sofa Cum Beds</a><a href="'+b+'recliners/"'+(/\/recliners\//.test(p)?' aria-current="page"':'')+'>Recliners</a>')}catch(e){}})();
