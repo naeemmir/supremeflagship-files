@@ -26,7 +26,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var G='#b08a42',i=function(p){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="'+G+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
 var B=[[i('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'),'Genuine Diamond product','100% original SupremeFoam &amp; DolceVita'],
 [i('<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'),'Official prices','Same as Diamond&#39;s own website'],
-[i('<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),'Delivery across Lahore','Ask us on WhatsApp'],
+[i('<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),'Free delivery all over Pakistan','Ask us on WhatsApp'],
 [i('<path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/>'),'Try before you buy','Showroom open daily 10 AM to 10 PM']];
 u.classList.add('tb-badges');u.innerHTML=B.map(function(b){return '<li><span class="tb-i">'+b[0]+'</span><span><b>'+b[1]+'</b><small>'+b[2]+'</small></span></li>'}).join('')}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
@@ -141,3 +141,6 @@ var of=window.fetch;if(of)window.fetch=function(u,o){try{var s=String(u&&u.url||
 
 /* Main-page tag for Google: always https://supremeflagship.com/<page> (added 11 Dec 2026) */
 (function(){try{if(document.querySelector('link[rel="canonical"]'))return;var p=location.pathname.replace(/index\.html$/,'');var l=document.createElement('link');l.rel='canonical';l.href='https://supremeflagship.com'+p;document.head.appendChild(l)}catch(e){}})();
+
+/* v75: search really hides cards; on the furniture page also hides empty category sections */
+(function(){try{document.head.insertAdjacentHTML('beforeend','<style>.card[hidden],section[data-cat][hidden]{display:none!important}</style>');var q=document.getElementById('q');if(!q)return;q.addEventListener('input',function(){document.querySelectorAll('section[data-cat]').forEach(function(s){s.hidden=!s.querySelector('.card:not([hidden])')})})}catch(e){}})();
