@@ -86,7 +86,7 @@ var st=document.createElement('style');st.textContent='.wd-o{position:fixed;inse
 '.wd-top{background:linear-gradient(180deg,#f5f9ff,#dbe8fa);padding:18px 16px 14px;border-bottom:2px solid #e8c46e}.wd-top img{display:block;margin:0 auto}.wd-sf{height:40px}.wd-gl{width:56px;height:2px;margin:9px auto;background:linear-gradient(90deg,transparent,#c9a45c,transparent)}.wd-fw{height:28px}'+
 '.wd-ws{margin-top:16px;font:italic 700 34px Georgia,"Times New Roman",serif;color:#f1d58e;text-shadow:0 2px 12px rgba(0,0,0,.35)}'+
 '.wd-off{font-weight:800;font-size:70px;line-height:1;letter-spacing:-1px;color:#ecce86;text-shadow:0 2px 0 #b8924a,0 8px 20px rgba(0,0,0,.4)}.wd-off small{display:block;font-size:15px;letter-spacing:8px;color:#f3e2b8;margin:6px 0 4px;padding-left:8px;text-shadow:none;font-weight:700}'+
-'.wd-ph{margin:14px 16px 0;border-radius:12px;overflow:hidden;height:150px;box-shadow:0 0 0 1.5px #e8c46e,0 10px 24px rgba(0,0,0,.4)}.wd-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}'+
+'.wd-ph{margin:14px 16px 0;border-radius:12px;overflow:hidden;height:150px;background:#d1d1d1;box-shadow:0 0 0 1.5px #e8c46e,0 10px 24px rgba(0,0,0,.4)}.wd-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}'+
 '.wd-sub{margin:12px 18px 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.88)}.wd-sub b{color:#f3e2b8;font-weight:600}'+
 '.wd-b{display:flex;gap:9px;padding:14px 16px 18px}.wd-b a{flex:1;padding:12px 6px;border-radius:40px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}.wd-s{background:linear-gradient(135deg,#f6e2a4,#c9a45c);color:#0b1f44}.wd-w{border:1.5px solid #e8c46e;color:#f3e2b8}'+
 '.wd-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1.5px solid #c9a45c;background:#fff;color:#0b1f44;font:600 21px/28px Arial;cursor:pointer;z-index:2}';
@@ -96,7 +96,7 @@ o.innerHTML='<div class="wd-c"><button class="wd-x" aria-label="Close">&times;</
 '<div class="wd-top"><img class="wd-sf" src="/assets/logo.svg" alt="Diamond SupremeFoam"><div class="wd-gl"></div><img class="wd-fw" src="/assets/flagship-wordmark.svg?v1" alt="Flagship Store Jail Road"></div>'+
 '<div class="wd-ws">Wedding Season</div>'+
 '<div class="wd-off"><small class="wd-u">UP TO</small><span><i style="font-style:normal">60%</i> OFF</span></div>'+
-'<div class="wd-ph"><img src="/images/plush-soft-mattress-01.jpg" alt="DolceVita Plush Soft"></div>'+
+'<div class="wd-ph"><img src="/images/popup-plush-soft.jpg" alt="DolceVita Plush Soft"></div>'+
 '<div class="wd-sub"><b>Up to 60% off</b> on DolceVita &amp; Diamond SupremeFoam<br>At our Jail Road showroom &middot; Company warranty &middot; Free delivery all over Pakistan</div>'+
 '<div class="wd-b"><a class="wd-s" href="/">Shop now</a><a class="wd-w" target="_blank" rel="noopener" href="https://wa.me/923290088671?text='+encodeURIComponent('Assalam o Alaikum! I want the Wedding Season discount .')+'">WhatsApp us</a></div></div>';
 function cl(){try{sessionStorage.setItem('wed12','1')}catch(e){}o.classList.remove('on');setTimeout(function(){o.remove()},450)}
