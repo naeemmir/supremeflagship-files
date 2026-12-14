@@ -81,6 +81,7 @@ var mo=new MutationObserver(function(){place()});function run(){place();mo.obser
 /* Wedding season popup - flagship post style */
 (function(){try{if(new Date()>=new Date('2027-01-01T00:00:00+05:00'))return;var P=location.pathname;if(P.indexOf('/owner-desk')>-1||P.indexOf('/api/')>-1)return;if(sessionStorage.getItem('wed12'))return;}catch(e){}
 setTimeout(function(){
+if(/\/(follow|review)\/?$/.test(location.pathname))return;
 var st=document.createElement('style');st.textContent='.wd-o{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(3,12,35,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s}.wd-o.on{opacity:1}'+
 '.wd-c{position:relative;width:min(92vw,420px);max-height:94vh;overflow:auto;border-radius:22px;background:radial-gradient(130% 70% at 50% 40%,#1a4fae 0%,#0c2f72 45%,#061a45 85%);box-shadow:0 0 0 1.5px rgba(232,196,110,.9),0 0 0 7px rgba(232,196,110,.12),0 40px 90px rgba(0,0,0,.6);transform:scale(.9) translateY(14px);transition:transform .6s cubic-bezier(.2,.9,.25,1.15);font-family:Inter,Jost,Arial,sans-serif;text-align:center;color:#fff}.wd-o.on .wd-c{transform:none}'+
 '.wd-top{background:linear-gradient(180deg,#f5f9ff,#dbe8fa);padding:18px 16px 14px;border-bottom:2px solid #e8c46e}.wd-top img{display:block;margin:0 auto}.wd-sf{height:40px}.wd-gl{width:56px;height:2px;margin:9px auto;background:linear-gradient(90deg,transparent,#c9a45c,transparent)}.wd-fw{height:28px}'+
