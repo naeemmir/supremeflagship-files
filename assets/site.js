@@ -93,13 +93,13 @@ var st=document.createElement('style');st.textContent='.wd-o{position:fixed;inse
 '.wd-b{display:flex;gap:9px;padding:14px 16px 18px}.wd-b a{flex:1;padding:12px 6px;border-radius:40px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}.wd-s{background:linear-gradient(135deg,#f6e2a4,#c9a45c);color:#0b1f44}.wd-w{border:1.5px solid #e8c46e;color:#f3e2b8}'+
 '.wd-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1.5px solid #c9a45c;background:#fff;color:#0b1f44;font:600 21px/28px Arial;cursor:pointer;z-index:2}';
 document.head.appendChild(st);
-var o=document.createElement('div');o.className='wd-o';o.setAttribute('role','dialog');o.setAttribute('aria-label','New Year Celebration Sale, 10% to 60% off');
+var o=document.createElement('div');o.className='wd-o';o.setAttribute('role','dialog');o.setAttribute('aria-label','New Year Celebration Sale, 10% to 40% off');
 o.innerHTML='<div class="wd-c"><button class="wd-x" aria-label="Close">&times;</button>'+
 '<div class="wd-top"><img class="wd-sf" src="/assets/logo.svg" alt="Diamond SupremeFoam"><div class="wd-gl"></div><img class="wd-fw" src="/assets/flagship-wordmark.svg?v1" alt="Flagship Store Jail Road"></div>'+
 '<div class="wd-ws" style="font-size:29px">New Year Celebration</div>'+
-'<div class="wd-off"><small class="wd-u">10% TO</small><span><i style="font-style:normal">60%</i> OFF</span></div>'+
+'<div class="wd-off"><small class="wd-u">10% TO</small><span><i style="font-style:normal">40%</i> OFF</span></div>'+
 '<div class="wd-ph"><img src="/images/popup-plush-soft.jpg" alt="DolceVita Plush Soft"></div>'+
-'<div class="wd-sub"><b>10% to 60% off</b> on mattresses, furniture, sofa cum beds, recliners, pillows &amp; accessories, till 31 December<br>At our Jail Road showroom &middot; Company warranty &middot; Free delivery all over Pakistan</div>'+
+'<div class="wd-sub"><b>10% to 40% off</b> on mattresses, furniture, sofa cum beds, recliners, pillows &amp; accessories, till 31 December<br>At our Jail Road showroom &middot; Company warranty &middot; Free delivery all over Pakistan</div>'+
 '<div class="wd-b"><a class="wd-s" href="/">Shop now</a><a class="wd-w" target="_blank" rel="noopener" href="https://wa.me/923290088671?text='+encodeURIComponent('Assalam o Alaikum! I want the New Year Celebration Sale discount.')+'">WhatsApp us</a></div></div>';
 function cl(){try{sessionStorage.setItem('ny27','1')}catch(e){}o.classList.remove('on');setTimeout(function(){o.remove()},450)}
 o.addEventListener('click',function(e){if(e.target===o||e.target.classList.contains('wd-x'))cl()});
