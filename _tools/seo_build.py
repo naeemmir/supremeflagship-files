@@ -536,7 +536,7 @@ patch('furniture/sofa-sets', 'Sofa Set Price in Lahore',
 patch('furniture', 'Furniture Price List in Lahore',
       '<h2>Furniture at the Diamond SupremeFoam Flagship Store</h2>'
       '<p>Our furniture price list covers everything for the bedroom and living room: complete <a href="../furniture/bed-sets/">bed sets</a>, <a href="../furniture/sofa-sets/">sofa sets</a>, '
-      'sectional sofas, accent chairs, console tables, center and coffee tables, end tables, headboards and bed bases. <a href="../sofa-cum-beds/">Sofa cum beds</a> and <a href="../recliners/">recliners</a> have their own pages. '
+      '<a href="../furniture/sectional-sofas/">sectional sofas</a>, <a href="../furniture/chairs/">accent chairs</a>, <a href="../furniture/consoles/">console tables</a>, <a href="../furniture/center-tables/">center and coffee tables</a>, <a href="../furniture/end-tables/">end tables</a>, <a href="../furniture/headboards/">headboards</a> and <a href="../furniture/bed-bases/">bed bases</a>. <a href="../sofa-cum-beds/">Sofa cum beds</a> and <a href="../recliners/">recliners</a> have their own pages. '
       'Most sets can be bought complete or one piece at a time, and every product page shows the size, fabric, structure and price of each piece.</p>',
       [('Where can I see this furniture in Lahore?',
         'Visit the Diamond SupremeFoam Flagship Store at 16/1-A Jail Road, near MCB Head Office, Lahore. We are open every day from 10 AM to 10 PM.'),
@@ -575,5 +575,39 @@ patch('accessories', 'Mattress Toppers & Accessories in Lahore',
        ('Can I see the accessories in the showroom?',
         'Yes. Visit the Diamond SupremeFoam Flagship Store at 16/1-A Jail Road, Lahore, open every day from 10 AM to 10 PM.'),
        DELIVERY_Q])
+
+
+# Smaller furniture categories (added 21 Dec 2026)
+FURN = [
+    ('furniture/sectional-sofas', 'Sectional Sofa Price in Lahore', 'sectional sofa', 'Sectional sofa',
+     'A sectional sofa is a large sofa made of joined sections. It fits along a long wall or into a corner and seats the whole family, which makes it a good choice for a family lounge or TV room.'),
+    ('furniture/chairs', 'Accent Chair Price in Lahore', 'accent chair', 'Chair',
+     'An accent chair adds an extra seat and a touch of style to a bedroom, lounge or drawing room. It also works well as a reading chair next to a window or a lamp.'),
+    ('furniture/consoles', 'Console Table Price in Lahore', 'console table', 'Console table',
+     'A console table is a slim table for an entrance, a hallway or the wall behind a sofa. It gives you space for a lamp, keys, frames and decoration without taking much floor space.'),
+    ('furniture/center-tables', 'Center Table Price in Lahore', 'center or coffee table', 'Table',
+     'A center table, also called a coffee table, sits in front of the sofa and holds tea, snacks, books and decoration. Choose one that matches the size of your sofa set and the space you need to walk around it.'),
+    ('furniture/end-tables', 'End Table Price in Lahore', 'end table', 'Table',
+     'An end table, or side table, sits next to a sofa, chair or bed. It keeps a lamp, a phone or a cup within easy reach, and a pair of end tables makes a living room look balanced.'),
+    ('furniture/headboards', 'Headboard Price in Lahore', 'headboard', 'Headboard',
+     'A headboard is fixed at the head of the bed. It gives your back support when you sit up in bed, protects the wall and gives an old bed a new look. The product pages show the price for each bed size.'),
+    ('furniture/bed-bases', 'Bed Base Price in Lahore', 'bed base', 'Bed base',
+     'A bed base is the firm, flat platform your mattress rests on. A proper base helps your mattress last longer, and the Diamond Supreme Foam warranty asks for the mattress to be used on a proper, firm bed base.'),
+]
+for page, h1, word, col, intro in FURN:
+    ms = sorted(members(page), key=lambda s: C[s]['price'] or 10**9)
+    if not ms:
+        continue
+    lo = ms[0]
+    patch(page, h1,
+          f'<h2>{E(word[0].upper() + word[1:])} prices in Lahore</h2>' +
+          table([col, 'Price from'], [[link(s), rs(C[s]['price'])] for s in ms]) + PRICE_NOTE_F +
+          f'<p>{intro}</p><p>We have {len(ms)} designs at the Diamond SupremeFoam Flagship Store. Each product page shows the size, material and price of every option.</p>',
+          [(f'What is the price of a {word} in Lahore?',
+            f'At our store, a {word} starts from {rs(C[lo]["price"])} ({link(lo)}). The table above shows the price of every design.'),
+           ('Where can I see this furniture in Lahore?',
+            'Visit the Diamond SupremeFoam Flagship Store at 16/1-A Jail Road, near MCB Head Office, Lahore, open every day from 10 AM to 10 PM. You can also send us a message on <a href="https://wa.me/923290088671">WhatsApp</a> to ask about any design.'),
+           DELIVERY_Q],
+          prefix='../../')
 
 json.dump(NEW, open('/home/claude/seo/new_pages.json', 'w'))
