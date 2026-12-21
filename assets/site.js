@@ -4,7 +4,7 @@ const q=document.getElementById('q');q&&q.addEventListener('input',()=>{const t=
 const g=document.getElementById('gal');if(g){const d=[...document.querySelectorAll('.dots button')];d.forEach((b,i)=>b.addEventListener('click',()=>{g.scrollTo({left:g.clientWidth*i,behavior:'smooth'})}));g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);d.forEach((b,j)=>b.toggleAttribute('aria-current',i===j))},{passive:true})}
 const dt=document.getElementById('pdata');if(!dt)return;const P=JSON.parse(dt.textContent),WA=dt.dataset.wa;const rs=x=>'Rs '+Math.round(x).toLocaleString('en-PK');
 const rk=s=>{const i=['Single','Queen 1','Queen 2','King'].findIndex(k=>s.startsWith(k));return i<0?9:i};
-let f=P.v.find(v=>v[4])||P.v[0],s1=f[0],s2=f[1];const box=document.getElementById('opts');
+const sg=v=>(v[0]+' '+v[1]).toLowerCase().replace(/×/g,'x').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');let qo='';try{qo=new URLSearchParams(location.search).get('opt')||''}catch(e){}let f=(qo&&P.v.find(v=>sg(v)===qo))||P.v.find(v=>v[4])||P.v[0],s1=f[0],s2=f[1];const box=document.getElementById('opts');
 const pick=()=>P.v.find(v=>v[0]===s1&&v[1]===s2)||P.v.find(v=>v[0]===s1)||P.v[0];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function draw(){const v=pick(),o1=[...new Set(P.v.map(x=>x[0]))].filter(Boolean).sort((a,b)=>rk(a)-rk(b)),o2=[...new Set(P.v.map(x=>x[1]))].filter(Boolean);
