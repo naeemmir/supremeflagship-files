@@ -44,6 +44,21 @@ For the others the feel is not stated: invite the customer to try them in the sh
 
 SIZES in inches: S = Single 78x42, Q1 = Queen 78x60, Q2 = Queen 78x66, K = King 78x72. "in" = thickness.
 
+CHEAPEST ITEMS (already worked out; use this for any "cheapest" question)
+Complete bed sets, lowest first: Heritage Plush Bed Set Rs 161,568 (regular Rs 201,960), Luha Bed Set Rs 165,024 (regular Rs 206,280), Cora Wood Bed Set Rs 172,800 (regular Rs 216,000)
+Single, Foam Mattresses, lowest first: Supreme Foam 4 inch Rs 14,875, Mattress In A Box 6 inch Rs 22,525, Supreme Knitted Ultra 2in1 6 inch Rs 25,925
+Single, DolceVita Spring Mattresses, lowest first: Dreamer1000 9 inch Rs 37,230, Dreamer1000 Support 9 inch Rs 39,525, Dreamer1000 Memory 9 inch Rs 41,395
+Queen 78x60, Foam Mattresses, lowest first: Supreme Foam 4 inch Rs 21,675, Mattress In A Box 6 inch Rs 31,025, Supreme Knitted Ultra 2in1 6 inch Rs 35,700
+Queen 78x60, DolceVita Spring Mattresses, lowest first: Dreamer1000 9 inch Rs 49,555, Dreamer1000 Support 9 inch Rs 52,615, Dreamer1000 Memory 9 inch Rs 55,165
+Queen 78x66, Foam Mattresses, lowest first: Supreme Foam 4 inch Rs 22,950, Mattress In A Box 6 inch Rs 33,575, Supreme Knitted Ultra 2in1 6 inch Rs 38,250
+Queen 78x66, DolceVita Spring Mattresses, lowest first: Dreamer1000 9 inch Rs 54,910, Dreamer1000 Support 9 inch Rs 58,055, Dreamer1000 Memory 9 inch Rs 60,945
+King, Foam Mattresses, lowest first: Supreme Foam 4 inch Rs 25,500, Mattress In A Box 6 inch Rs 37,400, Supreme Knitted Ultra 2in1 6 inch Rs 42,075
+King, DolceVita Spring Mattresses, lowest first: Dreamer1000 9 inch Rs 55,675, Dreamer1000 Support 9 inch Rs 59,075, Dreamer1000 Memory 9 inch Rs 61,795
+Recliners, lowest first: Zentro Recliner Rs 74,412, Lorent Recliner Rs 80,460, Ease Recliner Rs 81,756
+Pillows, lowest first: Supreme Ball Fiber Pillow Rs 2,250, Supreme Microfiber Pillow Rs 3,330, Super Soft Pillow Rs 5,130
+Sofa Cum Beds, lowest first: Classic Sofa Cum Bed Rs 13,940, Alfa Sofa Cum Bed Rs 14,195, Lyon Sofa Cum Bed Rs 16,235
+Thickness: state it only when the price list or specs give it.
+
 PRICE LIST (name [page name] discount. size: thickness sale/regular). A product page is https://supremeflagship.com/products/<page name>/
 ## Foam Mattresses
 Supreme Foam [supreme-foam-mattress] 15% off. S: 4in 14875/17500, 5in 18700/22000, 6in 22525/26500, 8in 31025/36500; Q1: 4in 21675/25500, 5in 26350/31000, 6in 31025/36500, 8in 42925/50500; Q2: 4in 22950/27000, 5in 28475/33500, 6in 33575/39500, 8in 47600/56000; K: 4in 25500/30000, 5in 31025/36500, 6in 37400/44000, 8in 51000/60000; Specs: Foam Core: 30-Density High Recovery PU Foam; Comfort Zones: 10 Comfort Zones; Fabric: Micro Fabric, 110 GSM; Feel: Medium-firm; Thickness: 4, 5, 6 and 8 inches; Warranty: 12 Years.
