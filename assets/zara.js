@@ -39,23 +39,32 @@
   function dots() { var d = document.createElement('div'); d.className = 'zr-t zr-d'; d.innerHTML = '<i></i><i></i><i></i>'; d.setAttribute('aria-label', 'Zara is answering'); box.appendChild(d); box.scrollTop = box.scrollHeight; return d; }
   function quick(a) { var q = document.createElement('div'); q.className = 'zr-q'; a.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.dir = 'auto'; b.onclick = function () { q.remove(); send(t); }; q.appendChild(b); }); box.appendChild(q); }
   function post(o, n) { return fetch('/api/zara.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }).then(function (r) { return r.text(); }).then(function (t) { if (t.charAt(0) === '{') return JSON.parse(t); if ((n || 0) > 2) throw new Error('x'); return new Promise(function (k) { setTimeout(k, 2500); }).then(function () { return post(o, (n || 0) + 1); }); }).then(function (j) { if (!j.ok) throw new Error(j.message || 'x'); return j; }); }
-  var api = API || { ask: function (h, a) { return post({ messages: h, audio: a || null }); }, speak: function (t) { return post({ speak: t }).then(function (j) { return 'data:audio/wav;base64,' + j.audio; }); } };
+  var api = API || { hear: function (a) { return post({ hear: a }).then(function (j) { return j.heard; }); }, ask: function (h, a) { return post({ messages: h, audio: a || null }); }, speak: function (t) { return post({ speak: t }).then(function (j) { return 'data:audio/wav;base64,' + j.audio; }); } };
   // Zara's voice: one at a time. hush() stops it at once, also a voice that is still loading.
   var turn = 0, live = null;
-  function hush() { turn++; if (player) { player.pause(); player = null; } if (live) { var f = live; live = null; f(); } }
+  function hush() { turn++; if (player) { player.pause(); player = null; } if (window.speechSynthesis) speechSynthesis.cancel(); if (live) { var f = live; live = null; f(); } }
   function play(src) { player = new Audio(src); return player.play().then(function () { return player; }); }
   // the voice reads "Rs" as dollars, so prices are written out as rupees for it
   function say(t) { var ur = /[\u0600-\u06FF]/.test(t); return t.replace(/(?:PKR|Rs\.?|₨)\s*(\d[\d,]*)(?:\s*(?:rupees|rupay|rupaye|روپے))?/gi, '$1' + (ur ? ' روپے' : ' rupees')).replace(/(\d)\s*[x×]\s*(?=\d)/gi, ur ? '$1 بائی ' : '$1 by '); }
+  // spare voice: the phone's own, only when it has one for English or Urdu
+  function device(t, end) { var S = window.speechSynthesis, ur = /[\u0600-\u06FF]/.test(t), ro = !ur && /\b(hai|hain|ka|ki|ke|mein|aap|se|aur|ye|yeh|nahi)\b/i.test(t); if (!S || ro) return false;
+    var v = S.getVoices().filter(function (x) { return x.lang.slice(0, 2) === (ur ? 'ur' : 'en'); }); if (!v.length) return false;
+    var u = new SpeechSynthesisUtterance(t.replace(/https?:\/\/\S+/g, '')); u.voice = v.filter(function (x) { return /female|samantha|zira|uzma|heera/i.test(x.name); })[0] || v[0]; u.lang = u.voice.lang; u.onend = end; S.speak(u); return true; }
+  if (window.speechSynthesis) speechSynthesis.getVoices();
   function listen(d, t, auto) { if (!api.speak) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'zr-s'; var data = null;
     function face(i, x, on) { b.innerHTML = i + '<span class="zr-w" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>' + x + '</span>'; b.classList.toggle('on', !!on); }
     function idle() { face(PLAY, data ? 'Listen again' : 'Listen'); }
     b.onclick = function () { if (live === idle) { hush(); return; } hush(); var my = turn; live = idle; face(STOP, 'Voice is coming');
       (data ? Promise.resolve(data) : api.speak(say(t))).then(function (src) { data = src; if (my !== turn) return; return play(src).then(function (p) { if (my !== turn) { if (p) p.pause(); return; } face(STOP, 'Zara is speaking. Tap to stop', true); p.onended = function () { if (my === turn) hush(); }; }); })
-        .catch(function () { if (my !== turn) return; hush(); face(PLAY, data ? 'Tap to listen' : 'Voice not available, tap to try again'); }); };
+        .catch(function () { if (my !== turn) return; if (!data && device(say(t), function () { if (my === turn) hush(); })) { face(STOP, 'Zara is speaking. Tap to stop', true); return; } hush(); face(PLAY, data ? 'Tap to listen' : 'Voice not available, tap to try again'); }); };
     idle(); d.appendChild(document.createElement('br')); d.appendChild(b); box.scrollTop = box.scrollHeight; if (auto && !rec) b.onclick(); }
-  function send(t, audio, spoken) { t = (t || '').trim(); if (busy || (!t && !audio)) return; busy = true; hush(); chat();
-    var mine = add(audio ? 'Voice note' : t, 'me'), w = dots(); if (!audio) H.push({ role: 'user', text: t });
-    api.ask(H.slice(-12), audio).then(function (j) { w.remove(); if (audio) { var h = j.heard || 'Voice note'; mine.firstChild.textContent = h; H.push({ role: 'user', text: h }); } H.push({ role: 'assistant', text: j.reply }); listen(add(j.reply), j.reply, !!audio || !!spoken); })
+  function send(t, audio, spoken) { t = (t || '').trim(); if (busy || (!t && !audio)) return; busy = true; hush(); chat(); var mine = add(audio ? 'Writing down your voice note' : t, 'me');
+    if (!audio) return answer(mine, t, null, spoken);
+    // the customer's own words are shown first, then Zara answers them
+    api.hear(audio).then(function (h) { h = (h || '').trim(); if (!h) { mine.firstChild.textContent = 'Voice note'; add('I could not hear any words in that voice note. Please hold the phone a little closer and try again.', 'er'); busy = false; return; } mine.firstChild.textContent = h; box.scrollTop = box.scrollHeight; answer(mine, h, null, true); },
+      function () { mine.firstChild.textContent = 'Voice note'; answer(mine, '', audio, true); }); }
+  function answer(mine, t, audio, spoken) { var w = dots(); if (!audio) H.push({ role: 'user', text: t });
+    api.ask(H.slice(-12), audio).then(function (j) { w.remove(); if (audio) { var h = j.heard || 'Voice note'; mine.firstChild.textContent = h; H.push({ role: 'user', text: h }); } H.push({ role: 'assistant', text: j.reply }); listen(add(j.reply), j.reply, !!spoken); })
       .catch(function (e) { w.remove(); if (!audio) H.pop(); add((e && e.message && e.message.length > 9 ? e.message : 'Sorry, I could not answer just now.') + ' Please try again, or WhatsApp our team: ' + WA, 'er'); }).then(function () { busy = false; }); }
   // voice notes: recorded in the browser, sent as a small 16 kHz WAV
   var rec = null, chunks, timer;
