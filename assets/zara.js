@@ -44,11 +44,13 @@
   var turn = 0, live = null;
   function hush() { turn++; if (player) { player.pause(); player = null; } if (live) { var f = live; live = null; f(); } }
   function play(src) { player = new Audio(src); return player.play().then(function () { return player; }); }
+  // the voice reads "Rs" as dollars, so prices are written out as rupees for it
+  function say(t) { var ur = /[\u0600-\u06FF]/.test(t); return t.replace(/(?:PKR|Rs\.?|₨)\s*(\d[\d,]*)(?:\s*(?:rupees|rupay|rupaye|روپے))?/gi, '$1' + (ur ? ' روپے' : ' rupees')).replace(/(\d)\s*[x×]\s*(?=\d)/gi, ur ? '$1 بائی ' : '$1 by '); }
   function listen(d, t, auto) { if (!api.speak) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'zr-s'; var data = null;
     function face(i, x, on) { b.innerHTML = i + '<span class="zr-w" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>' + x + '</span>'; b.classList.toggle('on', !!on); }
     function idle() { face(PLAY, data ? 'Listen again' : 'Listen'); }
     b.onclick = function () { if (live === idle) { hush(); return; } hush(); var my = turn; live = idle; face(STOP, 'Voice is coming');
-      (data ? Promise.resolve(data) : api.speak(t)).then(function (src) { data = src; if (my !== turn) return; return play(src).then(function (p) { if (my !== turn) { if (p) p.pause(); return; } face(STOP, 'Zara is speaking. Tap to stop', true); p.onended = function () { if (my === turn) hush(); }; }); })
+      (data ? Promise.resolve(data) : api.speak(say(t))).then(function (src) { data = src; if (my !== turn) return; return play(src).then(function (p) { if (my !== turn) { if (p) p.pause(); return; } face(STOP, 'Zara is speaking. Tap to stop', true); p.onended = function () { if (my === turn) hush(); }; }); })
         .catch(function () { if (my !== turn) return; hush(); face(PLAY, data ? 'Tap to listen' : 'Voice not available, tap to try again'); }); };
     idle(); d.appendChild(document.createElement('br')); d.appendChild(b); box.scrollTop = box.scrollHeight; if (auto && !rec) b.onclick(); }
   function send(t, audio, spoken) { t = (t || '').trim(); if (busy || (!t && !audio)) return; busy = true; hush(); chat();
