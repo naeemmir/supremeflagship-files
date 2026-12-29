@@ -104,7 +104,7 @@ o.innerHTML='<div class="wd-c"><button class="wd-x" aria-label="Close">&times;</
 '<div class="wd-b"><a class="wd-s" href="/">Shop now</a><a class="wd-w" target="_blank" rel="noopener" href="https://wa.me/923290088671?text='+encodeURIComponent('Assalam o Alaikum! I want the New Year Celebration Sale discount.')+'">WhatsApp us</a></div></div>';
 function cl(){try{sessionStorage.setItem('ny27','1')}catch(e){}o.classList.remove('on');setTimeout(function(){o.remove()},450)}
 o.addEventListener('click',function(e){if(e.target===o||e.target.classList.contains('wd-x'))cl()});
-o.querySelector('.wd-s').addEventListener('click',function(e){cl();if(location.pathname==='/'||location.pathname==='/index.html'){e.preventDefault()}});
+o.querySelector('.wd-s').addEventListener('click',function(e){e.preventDefault();cl()});['.wd-ph','.wd-sub'].forEach(function(q){var n=o.querySelector(q);if(n){n.style.cursor='pointer';n.addEventListener('click',cl)}});
 o.querySelector('.wd-w').addEventListener('click',function(){try{sessionStorage.setItem('ny27','1')}catch(e){}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
 document.body.appendChild(o);requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('on')})})
