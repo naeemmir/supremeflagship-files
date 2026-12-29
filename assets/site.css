@@ -337,3 +337,39 @@ header nav.main a{flex-shrink:0!important;white-space:nowrap!important;overflow:
 @media(min-width:901px) and (max-width:1320px){header .btn.wa.top{font-size:0!important;padding:0!important;width:40px!important;min-width:40px!important;justify-content:center!important;gap:0!important}header .btn.wa.top::before{margin:0!important}}
 /* hero v4: phone/tablet picture shows the whole mattress with legs */
 @media(max-width:900px){.hh::before{height:auto!important;aspect-ratio:2/1;background:#eef1f5 url(../images/hero-mobile.jpg) center center/cover no-repeat!important}}
+
+/* v31: nothing overlaps - header, hero, floating buttons (29 Dec 2026) */
+@media(min-width:1081px){
+header .wrap.hd{max-width:1720px!important;padding-inline:24px!important;gap:10px!important}
+header .hd>.logo{flex:0 0 auto!important;max-width:none!important}
+header .hd>.logo svg{height:44px!important}
+header .hd>.sf-home,header .hd>.btn.wa.top{flex:0 0 auto!important}
+header .hd>nav.main{margin-left:auto!important;margin-right:0!important}
+header .srch-ic,header .cart-ic{margin:0!important}
+.hhtx{max-width:min(500px,calc(50vw - 68px))}.hh h1{font-size:clamp(40px,4.6vw,60px)}
+.sf-flag{justify-self:start;width:auto!important;max-width:100%}
+.zr{bottom:18px!important}
+}
+@media(min-width:1081px) and (max-width:1679px){
+header .btn.wa.top{font-size:0!important;padding:0!important;width:42px!important;min-width:42px!important;justify-content:center!important;gap:0!important}
+header .btn.wa.top::before{margin:0!important}
+}
+@media(min-width:1081px) and (max-width:1599px){
+header .wrap.hd{flex-wrap:wrap!important;row-gap:6px!important;padding-block:8px!important}
+header .hd>.srch-ic{margin-left:auto!important}
+header .hd>nav.main{order:9;flex:1 0 100%!important;margin:0!important;justify-content:center!important}
+}
+@media(max-width:600px){
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(66px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dbe5f5;box-shadow:0 -6px 18px rgba(6,20,48,.12);z-index:39}
+.btn.fab{left:12px!important;right:auto!important;bottom:calc(9px + env(safe-area-inset-bottom))!important;width:calc(50% - 17px)!important;height:48px!important;min-height:48px!important;padding:0 8px!important;margin:0!important;justify-content:center!important;box-shadow:none!important;font-size:16px!important}
+.zr{right:12px!important;bottom:calc(9px + env(safe-area-inset-bottom))!important;width:calc(50% - 17px)!important}
+.zr .zr-b{width:100%!important;height:48px!important;padding:0 10px!important;justify-content:center!important;box-shadow:none!important}
+.zr .zr-b .zr-a{width:36px!important;height:36px!important}
+}
+@media(min-width:601px) and (max-width:1080px){.sf-flag{justify-self:start;width:auto!important;max-width:100%}}
+@media(min-width:901px) and (max-width:1080px){
+.hh{flex-direction:column;align-items:stretch}
+.hh::before{position:relative;left:auto;width:100%;height:auto!important;aspect-ratio:2/1;background:#eef1f5 url(../images/hero-mobile.jpg) center center/cover no-repeat!important}
+.hhin{padding-block:36px 44px}.hhtx{max-width:680px}
+}
