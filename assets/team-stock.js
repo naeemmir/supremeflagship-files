@@ -5,7 +5,12 @@
   function b(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
   var S;
   try {
-    var r = await (await fetch('/assets/team-stock.json?t=' + Date.now(), { cache: 'no-store' })).json();
+    var r = null;
+    for (var n = 0; n < 4 && !r; n++) { /* weak internet: try again */
+      try { var q0 = await fetch('/assets/team-stock.json?t=' + Date.now(), { cache: 'no-store' }); if (q0.ok) r = await q0.json(); } catch (x) {}
+      if (!r) await new Promise(function (y) { setTimeout(y, 900 * (n + 1)); });
+    }
+    if (!r) return;
     var k = await crypto.subtle.importKey('raw', b(K), 'AES-GCM', false, ['decrypt']);
     S = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(r.iv) }, k, b(r.d))));
   } catch (e) { try { if (e && e.name === 'OperationError') sessionStorage.removeItem('sf_team'); } catch (x) {} return; }
