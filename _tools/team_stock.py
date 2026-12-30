@@ -70,6 +70,15 @@ def lock(data, keyfile, out):
     iv = os.urandom(12); d = json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode()
     json.dump({'v': 1, 'iv': base64.b64encode(iv).decode(), 'd': base64.b64encode(AESGCM(key).encrypt(iv, d, None)).decode()}, open(out, 'w'))
 
+def keep(items, keyfile, path):
+    """the Excel has no product keys, prices or bank box for the tablet invoice: carry them over from the file that is live now"""
+    try:
+        r = json.load(open(path)); key = base64.urlsafe_b64decode(open(keyfile).read().strip() + '==')
+        old = json.loads(AESGCM(key).decrypt(base64.b64decode(r['iv']), base64.b64decode(r['d']), None)); K = {i[0]: i[5:7] for i in old['items'] if len(i) > 6}
+        for i in items: i += K.get(i[0], [])
+        return {'shop': old['shop']} if old.get('shop') else {}
+    except Exception as e: print('nothing carried over:', type(e).__name__); return {}
+
 def main(src, name, keyfile, root='.'):
     n = lambda v: int(round(float(v))) if v not in (None, '-', '') else 0
     rows = [list(r) for r in openpyxl.load_workbook(src, read_only=True, data_only=True)['Stock'].iter_rows(values_only=True)]
@@ -84,7 +93,7 @@ def main(src, name, keyfile, root='.'):
         items.append([nm, p[1] if len(p) > 1 else 'Other', a, b, k])
     assert items and sum(x[2] + x[3] for x in items) == n(tot[3]), 'totals do not match the system'
     d = re.search(r'(\d{4}-\d{2}-\d{2}) (\d{2})-(\d{2})', name); assert d, 'no date in the file name'
-    web = pages(items, root); lock({'at': f'{d[1]}T{d[2]}:{d[3]}:00+05:00', 'items': items, 'web': web}, keyfile, os.path.join(root, 'assets', 'team-stock.json'))
+    web = pages(items, root); live = os.path.join(root, 'assets', 'team-stock.json'); shop = keep(items, keyfile, live); lock({'at': f'{d[1]}T{d[2]}:{d[3]}:00+05:00', 'items': items, 'web': web, **shop}, keyfile, live)
     print('stock at', d[0], '|', len(items), 'items,', n(tot[3]), 'pieces |', len(web), 'website pages |', len(items) - len({x[1] for v in web.values() for x in v}), 'items without a page')
 
 if __name__ == '__main__': main(*sys.argv[1:4])

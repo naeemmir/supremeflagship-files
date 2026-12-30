@@ -59,7 +59,7 @@
   });
   var tt; function toast(x, ms) { D.querySelectorAll('.tmt').forEach(function (e) { e.remove(); }); clearTimeout(tt); if (!x) return; var t = el('div', 'tmt', x); t.setAttribute('role', 'status'); if (D.querySelector('.tmi.on')) t.style.bottom = 'calc(' + (D.querySelector('.tmi.on .ft').offsetHeight + 14) + 'px)'; D.body.append(t); if (ms !== 0) tt = setTimeout(function () { t.remove(); }, ms || 3500); }
   /* ask the shop's server for the stock of this minute; if it can't, take the newest saved stock */
-  async function box(o) { try { var r = await fetch('/api/team_box.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ t: K }, o)) }); return await r.json(); } catch (e) { return null; } }
+  async function box(o) { try { var r = await fetch('/api/team_box.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ t: K }, o)) }); if (r.status === 404) return { ok: false, error: 'off' }; return await r.json(); } catch (e) { return null; } }
   var busy = false;
   async function refresh() {
     if (busy) return; busy = true; var t0 = Date.now(), lab = function (x) { rf.forEach(function (y) { y.textContent = x; y.disabled = x !== 'Refresh'; y.classList.toggle('go', y.disabled); }); };
