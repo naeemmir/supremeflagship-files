@@ -29,7 +29,7 @@
     '.tmi .l .f{display:grid;grid-template-columns:134px 1fr 84px;gap:10px;align-items:end}.tmi .l .t{display:flex;justify-content:space-between;gap:10px;color:#4c5a78;font-size:15px}.tmi .l .t b{color:#0b1f44;font:600 17px Inter,sans-serif}' +
     '.tmi .q{display:flex;align-items:center;border:1.5px solid #cfd8ea;border-radius:11px;overflow:hidden}.tmi .q button{border:0;background:#eef3fc;color:#0b2a5b;font:600 22px/1 Arial;width:42px;height:46px;cursor:pointer;flex:none}.tmi .q b{flex:1;text-align:center;font:600 18px Inter,sans-serif;color:#0b1f44}' +
     '.tmi .rm{border:0;background:none;color:#a93226;font:600 14px Inter,sans-serif;padding:6px 0;cursor:pointer;flex:none;align-self:start}.tmi .o{border:1.5px solid #0b3d91;background:#fff;color:#0b3d91;border-radius:12px;font:600 16px Inter,sans-serif;padding:12px 16px;min-height:48px;cursor:pointer}' +
-    '.tmi .s{display:flex;gap:8px;flex-wrap:wrap}.tmi .s button{flex:1 1 auto;border:1.5px solid #cfd8ea;background:#fff;color:#0b2a5b;border-radius:11px;padding:12px 10px;min-height:46px;font:600 15px Inter,sans-serif;cursor:pointer}.tmi .s button.on{background:#0b3d91;border-color:#0b3d91;color:#fff}' +
+    '.tmi .lk{border:0;background:none;color:#4c5a78;font:500 14px Inter,sans-serif;text-decoration:underline;padding:8px;cursor:pointer}.tmf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9990;background:#1d7a4c;color:#fff;border:2px solid #fff;border-radius:999px;font:600 17px Inter,sans-serif;padding:14px 24px;min-height:52px;box-shadow:0 8px 22px rgba(6,20,48,.35);cursor:pointer}@media(max-width:600px){.tmf{bottom:calc(80px + env(safe-area-inset-bottom))}}@media print{.tmf{display:none!important}}.tmi .s{display:flex;gap:8px;flex-wrap:wrap}.tmi .s button{flex:1 1 auto;border:1.5px solid #cfd8ea;background:#fff;color:#0b2a5b;border-radius:11px;padding:12px 10px;min-height:46px;font:600 15px Inter,sans-serif;cursor:pointer}.tmi .s button.on{background:#0b3d91;border-color:#0b3d91;color:#fff}' +
     '.tmi .z{display:grid;grid-template-columns:1fr auto;gap:6px 0;font-variant-numeric:tabular-nums}.tmi .z span:nth-child(2n){text-align:right}.tmi .z .b{font:600 22px Jost,sans-serif;color:#0b2a5b;border-top:1.5px solid #c9ad78;padding-top:8px}.tmi .ft{flex:none;background:#fff;border-top:1px solid #dfe6f3;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}' +
     '.tmi .p{background:#1d7a4c;color:#fff;border:0;border-radius:12px;font:600 18px Inter,sans-serif;padding:14px 34px;min-height:52px;cursor:pointer}.tmi .ft .sn{flex-basis:100%;text-align:center;font:500 14px Inter,sans-serif;color:#4c5a78}.tmi .ft .sn.ok{color:#0a6b3d;font-weight:600}' +
     '.tmi .fd{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;max-height:46vh;overflow-y:auto}.tmi .fd button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:0;border-bottom:1px solid #e4eaf5;background:#fff;color:#0b1f44;font:500 16px/1.35 Inter,sans-serif;padding:12px 4px;min-height:48px;cursor:pointer}.tmi .fd button span:last-child{white-space:nowrap;flex:none;font-weight:600;color:#0a6b3d}.tmi .fd button span.no{color:#8b93a5}.tmi .em{color:#5b6680;padding:8px 0}' +
@@ -48,8 +48,15 @@
   var ps = el('style'); ps.textContent = pst; D.head.append(ps);
 
   /* ---------- "Invoice" button in the top bar while a bill is open ---------- */
-  var bb = bt('g', '', function () { open(); });
-  function badge() { var n = B.lines.length; if (n) { bb.textContent = 'Invoice (' + n + ')'; if (!bb.parentNode) T.bar.prepend(bb); } else bb.remove(); }
+  var bb = bt('tmf', '', function () { sync(); open(); });
+  function badge() { /* stays on the screen while they look for the next product */
+    var n = T.n = B.lines.length; if (n) { bb.textContent = 'Invoice (' + n + ')'; if (!bb.parentNode) D.body.append(bb); } else bb.remove();
+    D.querySelectorAll('.tmb .mk').forEach(function (x) { x.textContent = n ? 'Add to invoice' : 'Make invoice'; });
+  }
+  /* another page or the Back button may have changed the bill: always go on with the saved one */
+  var kept = (function () { try { localStorage.setItem('sf_t', '1'); localStorage.removeItem('sf_t'); return true; } catch (e) { return false; } })();
+  function sync() { if (!kept) return; var s = get('sf_bill'); if (s && s.lines) B = s; else if (B.lines.length) B = fresh(); }
+  addEventListener('pageshow', function (e) { if (e.persisted) { sync(); badge(); if (ov && ov.classList.contains('on')) close(); } });
 
   /* ---------- items ---------- */
   function lineOf(slug, name, v) { /* v = [option 1, option 2, sale price, regular price] */
@@ -58,7 +65,7 @@
   }
   function add(l) { var o = B.lines.filter(function (x) { return x.s === l.s && x.l === l.l && x.k === l.k; })[0]; if (o) o.q++; else B.lines.push(l); B.st = ''; save(); }
   function stockOf(l) { if (l.k) { var i = T.S.items.filter(function (x) { return x[5] === l.k; })[0]; return i ? T.free(i) : 0; } return T.inStock(l.s, l.l); }
-  T.run = function (what, slug, v) { if (what === 'add') { var h = D.querySelector('.pinfo h1'), n = h ? h.textContent.trim() : JSON.parse(D.getElementById('pdata').textContent).n; add(lineOf(slug, n, v)); } open(); };
+  T.run = function (what, slug, v) { sync(); if (what === 'add') { var h = D.querySelector('.pinfo h1'), n = h ? h.textContent.trim() : JSON.parse(D.getElementById('pdata').textContent).n; add(lineOf(slug, n, v)); } open(); };
 
   /* ---------- screen ---------- */
   function field(lab, o) { /* o: value, set, type, ph, area */
@@ -86,7 +93,7 @@
       var z = el('div', 't'), o = el('span'), tt = el('b'); z.append(o, tt); w.append(n, f, z); a.append(w);
       Object.defineProperty(l, '_t', { value: tt, configurable: true, writable: true }); Object.defineProperty(l, '_o', { value: o, configurable: true, writable: true });
     });
-    a.append(bt('o', 'Add another product', find));
+    a.append(bt('o', 'Add another product', function () { save(); location.href = '/all-products/'; }), bt('lk', 'Product not on the website? Search by name', find));
     nameF = field('Customer name', { value: B.cust.name, max: 80, set: function (v) { B.cust.name = v; } }); phoneF = field('Phone', { value: B.cust.phone, type: 'tel', max: 30, set: function (v) { B.cust.phone = v; } });
     var r1 = el('div', 'r k'); r1.append(nameF, phoneF); c1.append(el('h3', '', 'Customer'), r1, field('Delivery address', { value: B.cust.addr, max: 200, set: function (v) { B.cust.addr = v; } }));
     var s1 = el('div', 's'); [['We deliver', 0], ['Customer takes it now', 1]].forEach(function (x) { s1.append(bt(B.take === x[1] ? 'on' : '', x[0], function () { B.take = x[1]; B.st = ''; save(); draw(); })); }); c1.append(s1);

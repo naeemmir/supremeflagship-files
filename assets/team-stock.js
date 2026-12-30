@@ -105,7 +105,7 @@
       if (many) P.v.forEach(function (y) { var g = find(y[0], y[1]), s = sum(g); if (!s) return; seen++; var li = el('li', y === v ? 'on' : ''); li.append(el('span', '', lab(y)), el('span', '', s + ' in stock')); ul.append(li); });
       near.forEach(function (x) { seen++; var li = el('li'); li.append(el('span', '', I[x[1]][0]), el('span', '', free(I[x[1]]) + ' in stock')); ul.append(li); });
       if (seen) card.append(ul);
-      card.append(bt('mk', 'Make invoice', function () { bill('add', here, cur); }));
+      card.append(bt('mk', window.sfBill && sfBill.n ? 'Add to invoice' : 'Make invoice', function () { bill('add', here, cur); }));
     };
     redraw.push(function () { R = W[here] || []; draw(); }); var op = D.getElementById('opts'); if (op) new MutationObserver(function () { draw(); }).observe(op, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
     /* stock column in "All sizes and prices" */
@@ -163,5 +163,5 @@
   var T = window.sfBill = { K: K, get S() { return S; }, free: free, el: el, bt: bt, toast: toast, box: box, bar: tb, bar0: bar, inStock: function (s, l) { return (W[s] || []).filter(function (x) { return x[0] === l; }).reduce(function (n, x) { return n + free(I[x[1]]); }, 0); } }, q = [];
   function bill() { var a = arguments; T.run ? T.run.apply(null, a) : q.push(a); }
   T.ready = function () { q.splice(0).forEach(function (a) { T.run.apply(null, a); }); };
-  var js = el('script'); js.src = '/assets/team-bill.js?v1'; D.head.append(js);
+  var js = el('script'); js.src = '/assets/team-bill.js?v2'; D.head.append(js);
 })();
