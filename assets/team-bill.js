@@ -205,16 +205,26 @@
   var going = false;
   async function send() { /* bills wait on the tablet until the shop's server has them */
     if (going) return; going = true; var q = get('sf_billq') || {};
-    for (var id in q) { var r = q[id].rev, a = await T.box({ do: 'bill', bill: q[id] }), n = get('sf_billq') || {}; if (a && (a.ok || a.error === 'off')) { if (n[id] && n[id].rev === r) { delete n[id]; put('sf_billq', Object.keys(n).length ? n : null); } if (B.id === id && B.rev === r) { B.st = a.ok ? 'in' : 'hand'; save(); if (a.ok) follow(id, r, 0); if (ov && foot.querySelector('.p')) stat(); } } }
+    for (var id in q) { var r = q[id].rev, a = await T.box({ do: 'bill', bill: q[id] }), n = get('sf_billq') || {}; if (a && (a.ok || a.error === 'off')) { if (n[id] && n[id].rev === r) { delete n[id]; put('sf_billq', Object.keys(n).length ? n : null); } if (B.id === id && B.rev === r) { B.st = a.ok ? 'in' : 'hand'; save(); if (ov && foot.querySelector('.p')) stat(); } if (a.ok) { way(id, r); follow(id, 70000); } } }
     going = false;
   }
-  function follow(id, r, n) { /* asks until the bill is inside; the server starts the task again if it was missed */
-    if (n > 11) return; setTimeout(async function () { var a = await T.box({ do: 'check', id: id }); if (a && a.done) { if (B.id === id && B.rev === r && B.st === 'in') { B.st = 'ok'; save(); if (ov && foot.querySelector('.p')) stat(); } } else follow(id, r, n + 1); }, n ? 40000 : 70000);
+  /* bills on their way to the showroom system (sf_billw). The tablet keeps asking until each one is inside, also after "New invoice", on any page,
+     and when the website is opened or shown again; the server starts the task again if a bill was missed */
+  var tim = {}, last = {};
+  function way(id, r) { var w = get('sf_billw') || {}; if (r) w[id] = { r: r, t: Date.now() }; else delete w[id]; put('sf_billw', Object.keys(w).length ? w : null); }
+  function follow(id, ms) { clearTimeout(tim[id]); tim[id] = setTimeout(function () { ask(id); }, ms); }
+  async function ask(id) {
+    var w = (get('sf_billw') || {})[id]; if (!w) return; if (Date.now() - w.t > 7 * 864e5) { way(id); return; }
+    last[id] = Date.now(); var a = await T.box({ do: 'check', id: id }), n = (get('sf_billw') || {})[id]; if (!n) return;
+    if (a && a.error === 'bill') { way(id); return; }
+    if (a && a.done && n.r === w.r) { way(id); if (B.id === id && B.rev === w.r && B.st === 'in') { B.st = 'ok'; save(); if (ov && foot.querySelector('.p')) stat(); } return; }
+    if (D.visibilityState !== 'hidden') follow(id, Date.now() - n.t < 9e5 ? 40000 : 180000);
   }
+  function again() { if (D.visibilityState === 'hidden') return; if (get('sf_billq')) send(); Object.keys(get('sf_billw') || {}).forEach(function (id) { if (Date.now() - (last[id] || 0) > 20000) follow(id, 1500); }); }
   function share() {
     var t = tot(), x = 'Diamond SupremeFoam Flagship Store\nInvoice ' + B.no + ', ' + dl(B.date) + '\n' + B.cust.name + (B.cust.phone ? ', ' + B.cust.phone : '') + '\n\n' + B.lines.map(function (l) { return l.q + ' x ' + l.n + (l.z ? ', ' + l.z : '') + ': ' + rs(l.q * l.p - off(l)); }).join('\n') + '\n\nTotal: ' + rs(t.n) + '\nPaid: ' + rs(t.paid) + '\nBalance: ' + rs(t.bal);
     window.open('https://wa.me/?text=' + encodeURIComponent(x), '_blank', 'noopener');
   }
-  badge(); if (get('sf_billq')) send(); else if (B.st === 'in') follow(B.id, B.rev, 1); addEventListener('online', send);
+  badge(); if (B.st === 'in' && !(get('sf_billw') || {})[B.id]) way(B.id, B.rev); again(); addEventListener('online', again); addEventListener('pageshow', function (e) { if (e.persisted) again(); }); D.addEventListener('visibilitychange', again);
   T.paper = paper; T.ready();
 })();
