@@ -42,19 +42,11 @@ def size_of(o1, o2):
     a = re.search(r'(\d+)\D{0,3}[×x]\D{0,3}(\d+)', o1); t = re.search(r'(\d+) inch', o1 + ' ' + o2)
     return ((a[1] + 'x' + a[2]) if a else '') + (('x' if a else 't') + t[1] if t else '')
 
-def main(src, name, keyfile, root='.'):
-    n = lambda v: int(round(float(v))) if v not in (None, '-', '') else 0
-    rows = [list(r) for r in openpyxl.load_workbook(src, read_only=True, data_only=True)['Stock'].iter_rows(values_only=True)]
-    i = [k for k, r in enumerate(rows) if r and r[0] == 'Items'][0]
-    assert 'Showroom' in str(rows[i+1][1]) and 'Safawala' in str(rows[i+1][2]) and 'Booked' in str(rows[i+1][4]), 'stock sheet has a new shape'
-    tot = [r for r in rows[2:i] if r and r[0] == 'All categories'][0]
-    items, web, nopage = [], {}, []
-    for r in rows[i+2:]:
-        if not r or not r[0]: continue
-        p = str(r[0]).split(' · '); nm = re.sub(r'\s*Not in price list\s*$', '', p[0]).strip()
-        a, b, t, k = n(r[1]), n(r[2]), n(r[3]), n(r[4]); assert a + b == t and t - k == n(r[5]), nm
-        j = len(items); items.append([nm, p[1] if len(p) > 1 else 'Other', a, b, k])
-        m = re.search(r'\s+(\d+x\d+(?:x\d+)?)$', nm, re.I); base = nm[:m.start()] if m else nm; sz = m[1].lower() if m else ''
+def pages(items, root='.'):
+    """items: [name, category, showroom, safawala, booked, ...] -> which website page and size each one belongs to"""
+    web = {}
+    for j, it in enumerate(items):
+        nm = it[0]; m = re.search(r'\s+(\d+x\d+(?:x\d+)?)$', nm, re.I); base = nm[:m.start()] if m else nm; sz = m[1].lower() if m else ''
         if base == 'Bed Base': slug, lab = ('bed-base-king' if sz == '78x72' else 'bed-base-single'), None
         elif base in PART: slug, lab = PART[base]
         else: slug, lab = SAME.get(base), None
@@ -71,14 +63,28 @@ def main(src, name, keyfile, root='.'):
         near = NEAR.get(base) or (slug if slug and not hit else None)
         if hit: web.setdefault(slug, []).append([hit[0][0] + '|' + hit[0][1], j])
         elif near: web.setdefault(near, []).append(['', j])
-        else: nopage.append(nm)
+    return web
+
+def lock(data, keyfile, out):
+    key = base64.urlsafe_b64decode(open(keyfile).read().strip() + '=='); assert len(key) == 16
+    iv = os.urandom(12); d = json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode()
+    json.dump({'v': 1, 'iv': base64.b64encode(iv).decode(), 'd': base64.b64encode(AESGCM(key).encrypt(iv, d, None)).decode()}, open(out, 'w'))
+
+def main(src, name, keyfile, root='.'):
+    n = lambda v: int(round(float(v))) if v not in (None, '-', '') else 0
+    rows = [list(r) for r in openpyxl.load_workbook(src, read_only=True, data_only=True)['Stock'].iter_rows(values_only=True)]
+    i = [k for k, r in enumerate(rows) if r and r[0] == 'Items'][0]
+    assert 'Showroom' in str(rows[i+1][1]) and 'Safawala' in str(rows[i+1][2]) and 'Booked' in str(rows[i+1][4]), 'stock sheet has a new shape'
+    tot = [r for r in rows[2:i] if r and r[0] == 'All categories'][0]
+    items = []
+    for r in rows[i+2:]:
+        if not r or not r[0]: continue
+        p = str(r[0]).split(' · '); nm = re.sub(r'\s*Not in price list\s*$', '', p[0]).strip()
+        a, b, t, k = n(r[1]), n(r[2]), n(r[3]), n(r[4]); assert a + b == t and t - k == n(r[5]), nm
+        items.append([nm, p[1] if len(p) > 1 else 'Other', a, b, k])
     assert items and sum(x[2] + x[3] for x in items) == n(tot[3]), 'totals do not match the system'
     d = re.search(r'(\d{4}-\d{2}-\d{2}) (\d{2})-(\d{2})', name); assert d, 'no date in the file name'
-    data = json.dumps({'at': f'{d[1]}T{d[2]}:{d[3]}:00+05:00', 'items': items, 'web': web}, ensure_ascii=False, separators=(',', ':')).encode()
-    key = base64.urlsafe_b64decode(open(keyfile).read().strip() + '=='); assert len(key) == 16
-    iv = os.urandom(12)
-    out = {'v': 1, 'iv': base64.b64encode(iv).decode(), 'd': base64.b64encode(AESGCM(key).encrypt(iv, data, None)).decode()}
-    json.dump(out, open(os.path.join(root, 'assets', 'team-stock.json'), 'w'))
-    print('stock at', d[0], '|', len(items), 'items,', n(tot[3]), 'pieces |', len(web), 'website pages |', len(nopage), 'items without a page')
+    web = pages(items, root); lock({'at': f'{d[1]}T{d[2]}:{d[3]}:00+05:00', 'items': items, 'web': web}, keyfile, os.path.join(root, 'assets', 'team-stock.json'))
+    print('stock at', d[0], '|', len(items), 'items,', n(tot[3]), 'pieces |', len(web), 'website pages |', len(items) - len({x[1] for v in web.values() for x in v}), 'items without a page')
 
 if __name__ == '__main__': main(*sys.argv[1:4])
