@@ -163,5 +163,5 @@
   var T = window.sfBill = { K: K, get S() { return S; }, free: free, el: el, bt: bt, toast: toast, box: box, bar: tb, bar0: bar, inStock: function (s, l) { return (W[s] || []).filter(function (x) { return x[0] === l; }).reduce(function (n, x) { return n + free(I[x[1]]); }, 0); } }, q = [];
   function bill() { var a = arguments; T.run ? T.run.apply(null, a) : q.push(a); }
   T.ready = function () { q.splice(0).forEach(function (a) { T.run.apply(null, a); }); };
-  var js = el('script'); js.src = '/assets/team-bill.js?v3'; D.head.append(js);
+  var js = el('script'); js.src = '/assets/team-bill.js?v4'; D.head.append(js);
 })();

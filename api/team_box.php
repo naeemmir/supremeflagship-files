@@ -2,6 +2,7 @@
 /* SupremeFoam Flagship TEAM BOX (30 Dec 2026): for the private team link only.
    Tablet:  POST {"t":<team code>,"do":"refresh"}            -> starts the "live stock" task (at most once in 2 minutes)
             POST {"t":<team code>,"do":"bill","bill":{...}}  -> keeps the bill made on the tablet, then starts the same task
+            POST {"t":<team code>,"do":"check","id":<bill>}  -> is it in the showroom system? if not, starts the task again
    Task (proof like the other store boxes): GET ?challenge=1 -> CODE; add "# teambox-proof CODE" to the owner queue Google Doc; then within 15 minutes
             GET ?take=1&code=CODE                            -> bills waiting for the showroom system
             GET ?done=<id>:<rev>,...&code=CODE               -> marks them as entered
@@ -39,15 +40,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_GET['stock'])) {   // the 
     if (count(glob("$Q/*.json") ?: []) > 5000) out(['ok' => false, 'error' => 'full'], 507);
     if (file_put_contents("$f.tmp", json_encode($b, JSON_UNESCAPED_UNICODE), LOCK_EX) === false || !rename("$f.tmp", $f)) out(['ok' => false, 'error' => 'save'], 500); @chmod($f, 0600);
     out(['ok' => true, 'start' => fire($P)]); }
-  out(['ok' => false, 'error' => 'use refresh or bill'], 400); }
+  if (($r['do'] ?? '') === 'check') {   // has the bill reached the showroom system? if one is still waiting, start the task again
+    $i = (string)($r['id'] ?? ''); $f = "$Q/$i.json"; if (!preg_match('/^[0-9a-f]{16}$/', $i) || !is_file($f)) out(['ok' => false, 'error' => 'bill'], 400);
+    $b = json_decode((string)file_get_contents($f), true); $d = (int)($b['done'] ?? 0) >= (int)($b['rev'] ?? 1); out(['ok' => true, 'done' => $d, 'start' => $d ? '' : fire($P)]); }
+  out(['ok' => false, 'error' => 'use refresh, bill or check'], 400); }
 
 if (isset($_GET['status'])) out(['ok' => true, 'ready' => is_file("$P/fire.json")]);
-wait_list("$P/fail2", 10); $chal = "$P/challenge";
-if (isset($_GET['challenge'])) { $n = bin2hex(random_bytes(16)); file_put_contents($chal, time() . ' ' . $n, LOCK_EX); @unlink("$P/proved"); header('Content-Type: text/plain; charset=utf-8'); echo 'CODE ' . $n; exit; }
-$given = (string)($_GET['code'] ?? ''); $saved = is_file($chal) ? explode(' ', trim((string)file_get_contents($chal))) : []; $ok = false;
-if (count($saved) === 2 && strlen($given) === 32 && ctype_xdigit($given) && hash_equals($saved[1], $given) && (int)$saved[0] > time() - 900) {
-  if (is_file("$P/proved") && trim((string)file_get_contents("$P/proved")) === $given) $ok = true;
-  else { [$c, $t] = http('GET', (getenv('TEAM_DOC') ?: DOC . '&r=' . time())); $ok = $c === 200 && strpos($t, 'teambox-proof ' . $given) !== false; if ($ok) file_put_contents("$P/proved", $given); } }
+wait_list("$P/fail2", 10); $CH = "$P/ch"; if (!is_dir($CH)) @mkdir($CH, 0700, true);   // several runs may overlap: each has its own code
+if (isset($_GET['challenge'])) { foreach (glob("$CH/*") ?: [] as $x) if ((int)@filemtime($x) < time() - 900) @unlink($x); if (count(glob("$CH/*") ?: []) > 40) out(['ok' => false, 'error' => 'wait'], 429);
+  $n = bin2hex(random_bytes(16)); file_put_contents("$CH/$n", '0', LOCK_EX); header('Content-Type: text/plain; charset=utf-8'); echo 'CODE ' . $n; exit; }
+$given = (string)($_GET['code'] ?? ''); $ok = false;
+if (preg_match('/^[0-9a-f]{32}$/', $given) && is_file("$CH/$given") && (int)filemtime("$CH/$given") > time() - 900) {
+  if (trim((string)file_get_contents("$CH/$given")) === '1') $ok = true;
+  else { [$c, $t] = http('GET', (getenv('TEAM_DOC') ?: DOC . '&r=' . time())); $ok = $c === 200 && strpos($t, 'teambox-proof ' . $given) !== false; if ($ok) file_put_contents("$CH/$given", '1', LOCK_EX); } }
 if (!$ok) { @file_put_contents("$P/fail2", time() . "\n", FILE_APPEND); out(['ok' => false, 'error' => 'forbidden'], 403); }
 
 if (isset($_GET['take'])) out(['ok' => true, 'bills' => bills($Q)]);

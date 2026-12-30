@@ -106,7 +106,7 @@
   }
   function stat() {
     foot.textContent = '';
-    if (B.st) foot.append(el('div', 'sn' + (B.st === 'in' ? ' ok' : ''), B.st === 'in' ? 'Sent to the showroom system. Umar adds the payment proof and saves it.' : B.st === 'wait' ? 'Not sent yet. It will be sent by itself when the internet is back.' : 'Printed. Please enter this bill in the showroom system.'));
+    if (B.st) foot.append(el('div', 'sn' + (B.st === 'in' || B.st === 'ok' ? ' ok' : ''), B.st === 'ok' ? 'It is in the showroom system now, under Drafts. Umar adds the payment proof and saves it.' : B.st === 'in' ? 'Sent. It reaches the showroom system in 1 to 3 minutes.' : B.st === 'wait' ? 'Not sent yet. It will be sent by itself when the internet is back.' : 'Printed. Please enter this bill in the showroom system.'));
     foot.append(bt('p', B.rev ? 'Print again' : 'Print invoice', print)); if (B.lines.length && tot().bal >= 1) foot.append(bt('o', 'Show QR to pay', showQr)); if (B.rev) foot.append(bt('o', 'Send on WhatsApp', share));
     var c = 0, nb = bt('o', B.rev ? 'New invoice' : 'Clear', function () { if (B.lines.length && !B.rev && !c) { c = 1; nb.textContent = 'Tap again to clear'; return; } B = fresh(); save(); draw(); if (ov.dataset.p) close(); }); foot.append(nb);
   }
@@ -205,13 +205,16 @@
   var going = false;
   async function send() { /* bills wait on the tablet until the shop's server has them */
     if (going) return; going = true; var q = get('sf_billq') || {};
-    for (var id in q) { var r = q[id].rev, a = await T.box({ do: 'bill', bill: q[id] }), n = get('sf_billq') || {}; if (a && (a.ok || a.error === 'off')) { if (n[id] && n[id].rev === r) { delete n[id]; put('sf_billq', Object.keys(n).length ? n : null); } if (B.id === id && B.rev === r) { B.st = a.ok ? 'in' : 'hand'; save(); if (ov && foot.querySelector('.p')) stat(); } } }
+    for (var id in q) { var r = q[id].rev, a = await T.box({ do: 'bill', bill: q[id] }), n = get('sf_billq') || {}; if (a && (a.ok || a.error === 'off')) { if (n[id] && n[id].rev === r) { delete n[id]; put('sf_billq', Object.keys(n).length ? n : null); } if (B.id === id && B.rev === r) { B.st = a.ok ? 'in' : 'hand'; save(); if (a.ok) follow(id, r, 0); if (ov && foot.querySelector('.p')) stat(); } } }
     going = false;
+  }
+  function follow(id, r, n) { /* asks until the bill is inside; the server starts the task again if it was missed */
+    if (n > 11) return; setTimeout(async function () { var a = await T.box({ do: 'check', id: id }); if (a && a.done) { if (B.id === id && B.rev === r && B.st === 'in') { B.st = 'ok'; save(); if (ov && foot.querySelector('.p')) stat(); } } else follow(id, r, n + 1); }, n ? 40000 : 70000);
   }
   function share() {
     var t = tot(), x = 'Diamond SupremeFoam Flagship Store\nInvoice ' + B.no + ', ' + dl(B.date) + '\n' + B.cust.name + (B.cust.phone ? ', ' + B.cust.phone : '') + '\n\n' + B.lines.map(function (l) { return l.q + ' x ' + l.n + (l.z ? ', ' + l.z : '') + ': ' + rs(l.q * l.p - off(l)); }).join('\n') + '\n\nTotal: ' + rs(t.n) + '\nPaid: ' + rs(t.paid) + '\nBalance: ' + rs(t.bal);
     window.open('https://wa.me/?text=' + encodeURIComponent(x), '_blank', 'noopener');
   }
-  badge(); if (get('sf_billq')) send(); addEventListener('online', send);
+  badge(); if (get('sf_billq')) send(); else if (B.st === 'in') follow(B.id, B.rev, 1); addEventListener('online', send);
   T.paper = paper; T.ready();
 })();
