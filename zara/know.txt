@@ -208,7 +208,7 @@ Heaven Sofa Cum Bed [heaven-sofa-cum-bed] 15% off. 3 seater: 36720/43200;
 Dream Seat Daybed (Sofa Cum Bed) [dream-seat-daybed] 15% off. 3 seater: 80376/94560;
 Sleeper Sofa Cum Bed [sleeper-sofa-cum-bed] 15% off. 3 seater: 90780/106800;
 ## Recliners
-Supreme Cloud Recliner [supreme-cloud-recliner] 10% off. Beige: 101088/112320;
+Supreme Cloud Recliner [supreme-cloud-recliner] 10% off. Beige. Glider manual: 101088/112320; Glider motorized: 128628/142920;
 Vesta Recliner [vesta-recliner] 10% off. Glider manual: 103032/114480; Glider motorized: 130572/145080;
 Ease Recliner [ease-recliner] 10% off. Glider manual: 81756/90840; Glider motorized: 109296/121440;
 Zentro Recliner [zentro-recliner] 10% off. Glider manual: 74412/82680; Glider motorized: 101952/113280;

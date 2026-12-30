@@ -27,6 +27,7 @@ SAME = {
 PART = {
  'Chill Space Sofa Cum Bed 3 Seater': ('chill-space-sofa-cum-bed', '3 seater'), 'Lyon Sofa Cum Bed 3 Seater': ('lyon-sofa-cum-bed', '3 seater'),
  'Relaxer Sofa Cum Bed 3 Seater': ('relaxer-sofa-cum-bed', '3 seater'), 'King Recliner Glider Motorized': ('king-recliner', 'Glider motorized'),
+ 'Cloud Rest Recliner Glider Motorized': ('supreme-cloud-recliner', 'Glider motorized'), 'Cloud Rest Recliner Glider Manual': ('supreme-cloud-recliner', 'Glider manual'),
  'Kyoto Bed Set Bed': ('supreme-bed-set', 'Bed'), 'Kyoto Bed Set Side Table': ('supreme-bed-set', 'Side Table'),
  'Murphy Bed Set Bed': ('murphy-bed-set', 'Bed only'), 'Murphy Bed Set Side Table': ('murphy-bed-set', 'Side table (each)'),
  'Murphy Bed Set Dresser': ('murphy-bed-set', 'Dresser'), 'Murphy Bed Set Mirror': ('murphy-bed-set', 'Mirror'),
@@ -34,7 +35,7 @@ PART = {
 # price in the system is different from the page, so the system's own name is shown on that page
 NEAR = {
  'Plush Soft Tight Top': 'plush-soft-mattress', 'Supreme Knitted': 'supreme-knitted-ultra-2in1-mattress',
- 'Cloud Rest Recliner Glider Motorized': 'supreme-cloud-recliner', 'Dream Seat Sofa': 'dream-seat-daybed',
+ 'Dream Seat Sofa': 'dream-seat-daybed',
  'Kyoto Bed Set Dresser': 'supreme-bed-set', 'Kyoto Bed Set Mirror': 'supreme-bed-set',
 }
 
