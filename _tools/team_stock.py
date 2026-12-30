@@ -1,7 +1,7 @@
 # Makes assets/team-stock.json: today's stock for the private "team" view of the website, locked (AES-GCM).
 # Run from the repo folder:  python3 _tools/team_stock.py BACKUP.xlsx "Showroom FULL backup 2026-12-29 17-20 (Excel).xlsx" KEYFILE
 # KEYFILE holds the 22-letter code of the private link. Never put that code or any stock number in this repo unlocked.
-import sys, os, re, json, base64, openpyxl
+import sys, os, re, json, base64, subprocess, openpyxl
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 # name in the showroom system (without size) -> website product folder. Checked by price on 29 Dec 2026.
@@ -79,6 +79,14 @@ def keep(items, keyfile, path):
         return {'shop': old['shop']} if old.get('shop') else {}
     except Exception as e: print('nothing carried over:', type(e).__name__); return {}
 
+def on_site(keyfile, path):
+    """puts the stock file that is on the website now in place of the repo's copy and gives its time"""
+    try:
+        t = subprocess.run(['curl', '-s', '-m', '30', 'https://supremeflagship.com/assets/team-stock.json?t=' + str(os.getpid())], capture_output=True, text=True).stdout; r = json.loads(t)
+        key = base64.urlsafe_b64decode(open(keyfile).read().strip() + '=='); at = json.loads(AESGCM(key).decrypt(base64.b64decode(r['iv']), base64.b64decode(r['d']), None))['at']
+        open(path, 'w').write(t); return at
+    except Exception as e: print('website copy not read:', type(e).__name__); return ''
+
 def main(src, name, keyfile, root='.'):
     n = lambda v: int(round(float(v))) if v not in (None, '-', '') else 0
     rows = [list(r) for r in openpyxl.load_workbook(src, read_only=True, data_only=True)['Stock'].iter_rows(values_only=True)]
@@ -93,7 +101,10 @@ def main(src, name, keyfile, root='.'):
         items.append([nm, p[1] if len(p) > 1 else 'Other', a, b, k])
     assert items and sum(x[2] + x[3] for x in items) == n(tot[3]), 'totals do not match the system'
     d = re.search(r'(\d{4}-\d{2}-\d{2}) (\d{2})-(\d{2})', name); assert d, 'no date in the file name'
-    web = pages(items, root); live = os.path.join(root, 'assets', 'team-stock.json'); shop = keep(items, keyfile, live); lock({'at': f'{d[1]}T{d[2]}:{d[3]}:00+05:00', 'items': items, 'web': web, **shop}, keyfile, live)
+    live = os.path.join(root, 'assets', 'team-stock.json'); now = on_site(keyfile, live)
+    if now and now > f'{d[1]}T{d[2]}:{d[3]}:00+05:00':  # somebody tapped Refresh after this backup: never go back to older stock
+        print('stock at', d[0], '| the website already has newer stock from', now[:16].replace('T', ' '), '- kept, all good'); return
+    web = pages(items, root); shop = keep(items, keyfile, live); lock({'at': f'{d[1]}T{d[2]}:{d[3]}:00+05:00', 'items': items, 'web': web, **shop}, keyfile, live)
     print('stock at', d[0], '|', len(items), 'items,', n(tot[3]), 'pieces |', len(web), 'website pages |', len(items) - len({x[1] for v in web.values() for x in v}), 'items without a page')
 
 if __name__ == '__main__': main(*sys.argv[1:4])
