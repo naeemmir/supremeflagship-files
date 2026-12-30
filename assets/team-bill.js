@@ -15,7 +15,7 @@
   B = get('sf_bill'); if (!B || !B.lines) B = fresh();
   var save = function () { put('sf_bill', B.lines.length || B.cust.name ? B : null); badge(); };
   var off = function (l) { var g = l.q * l.p; return Math.min(g, Math.round(g * l.dv / 100)); };
-  function tot() { var g = 0, d = 0; B.lines.forEach(function (l) { g += l.q * l.p; d += off(l); }); var n = Math.max(0, g - d - num(B.x)) + num(B.deliv), paid = Math.min(num(B.pay.amt), n); return { g: g, d: d, n: n, paid: paid, bal: n - paid }; }
+  function tot() { var g = 0, d = 0; B.lines.forEach(function (l) { g += l.q * l.p; d += off(l); }); var n = Math.max(0, g - d - num(B.x)) + num(B.deliv), paid = Math.min(num(B.pay.amt) + num(B.qr), n); return { g: g, d: d, n: n, paid: paid, bal: n - paid }; }
 
   /* ---------- look ---------- */
   var st = el('style'); st.textContent =
@@ -29,7 +29,7 @@
     '.tmi .l .f{display:grid;grid-template-columns:134px 1fr 84px;gap:10px;align-items:end}.tmi .l .t{display:flex;justify-content:space-between;gap:10px;color:#4c5a78;font-size:15px}.tmi .l .t b{color:#0b1f44;font:600 17px Inter,sans-serif}' +
     '.tmi .q{display:flex;align-items:center;border:1.5px solid #cfd8ea;border-radius:11px;overflow:hidden}.tmi .q button{border:0;background:#eef3fc;color:#0b2a5b;font:600 22px/1 Arial;width:42px;height:46px;cursor:pointer;flex:none}.tmi .q b{flex:1;text-align:center;font:600 18px Inter,sans-serif;color:#0b1f44}' +
     '.tmi .rm{border:0;background:none;color:#a93226;font:600 14px Inter,sans-serif;padding:6px 0;cursor:pointer;flex:none;align-self:start}.tmi .o{border:1.5px solid #0b3d91;background:#fff;color:#0b3d91;border-radius:12px;font:600 16px Inter,sans-serif;padding:12px 16px;min-height:48px;cursor:pointer}' +
-    '.tmi .lk{border:0;background:none;color:#4c5a78;font:500 14px Inter,sans-serif;text-decoration:underline;padding:8px;cursor:pointer}.tmf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9990;background:#1d7a4c;color:#fff;border:2px solid #fff;border-radius:999px;font:600 17px Inter,sans-serif;padding:14px 24px;min-height:52px;box-shadow:0 8px 22px rgba(6,20,48,.35);cursor:pointer}@media(max-width:600px){.tmf{bottom:calc(80px + env(safe-area-inset-bottom))}}@media print{.tmf{display:none!important}}.tmi .s{display:flex;gap:8px;flex-wrap:wrap}.tmi .s button{flex:1 1 auto;border:1.5px solid #cfd8ea;background:#fff;color:#0b2a5b;border-radius:11px;padding:12px 10px;min-height:46px;font:600 15px Inter,sans-serif;cursor:pointer}.tmi .s button.on{background:#0b3d91;border-color:#0b3d91;color:#fff}' +
+    '.tmi .lk{border:0;background:none;color:#4c5a78;font:500 14px Inter,sans-serif;text-decoration:underline;padding:8px;cursor:pointer}.tmf{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9990;background:#1d7a4c;color:#fff;border:2px solid #fff;border-radius:999px;font:600 17px Inter,sans-serif;padding:14px 24px;min-height:52px;box-shadow:0 8px 22px rgba(6,20,48,.35);cursor:pointer}@media(max-width:600px){.tmf{bottom:calc(80px + env(safe-area-inset-bottom))}}@media print{.tmf{display:none!important}}.tmk{position:absolute;inset:0;z-index:5;background:#fff;color:#0b1f44;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));text-align:center;overflow-y:auto}.tmk svg{height:46px;width:auto;flex:none}.tmk h2{margin:0;font:600 26px Jost,sans-serif;color:#0b2a5b}.tmk .am{font:600 clamp(36px,8vmin,60px)/1.1 Jost,sans-serif;color:#0b2a5b}.tmk img{width:min(76vw,48vh,520px);height:auto;aspect-ratio:1;image-rendering:pixelated;border:16px solid #fff;outline:2px solid #cfd8ea;border-radius:4px;flex:none}.tmk p{margin:0;max-width:520px;font:500 17px/1.4 Inter,sans-serif}.tmk p.sm{font-size:14.5px;color:#4c5a78}.tmk .bb{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}.tmi .s{display:flex;gap:8px;flex-wrap:wrap}.tmi .s button{flex:1 1 auto;border:1.5px solid #cfd8ea;background:#fff;color:#0b2a5b;border-radius:11px;padding:12px 10px;min-height:46px;font:600 15px Inter,sans-serif;cursor:pointer}.tmi .s button.on{background:#0b3d91;border-color:#0b3d91;color:#fff}' +
     '.tmi .z{display:grid;grid-template-columns:1fr auto;gap:6px 0;font-variant-numeric:tabular-nums}.tmi .z span:nth-child(2n){text-align:right}.tmi .z .b{font:600 22px Jost,sans-serif;color:#0b2a5b;border-top:1.5px solid #c9ad78;padding-top:8px}.tmi .ft{flex:none;background:#fff;border-top:1px solid #dfe6f3;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}' +
     '.tmi .p{background:#1d7a4c;color:#fff;border:0;border-radius:12px;font:600 18px Inter,sans-serif;padding:14px 34px;min-height:52px;cursor:pointer}.tmi .ft .sn{flex-basis:100%;text-align:center;font:500 14px Inter,sans-serif;color:#4c5a78}.tmi .ft .sn.ok{color:#0a6b3d;font-weight:600}' +
     '.tmi .fd{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;max-height:46vh;overflow-y:auto}.tmi .fd button{display:flex;justify-content:space-between;gap:12px;text-align:left;border:0;border-bottom:1px solid #e4eaf5;background:#fff;color:#0b1f44;font:500 16px/1.35 Inter,sans-serif;padding:12px 4px;min-height:48px;cursor:pointer}.tmi .fd button span:last-child{white-space:nowrap;flex:none;font-weight:600;color:#0a6b3d}.tmi .fd button span.no{color:#8b93a5}.tmi .em{color:#5b6680;padding:8px 0}' +
@@ -76,7 +76,7 @@
   function sums() {
     if (!zz) return; var t = tot(); zz.textContent = '';
     var r = function (a, b, c) { zz.append(el('span', c || '', a), el('span', c || '', b)); };
-    r('Total of products', rs(t.g)); if (t.d) r('Item discount', '- ' + rs(t.d)); if (num(B.x)) r('Extra discount', '- ' + rs(num(B.x))); if (num(B.deliv)) r('Delivery', rs(num(B.deliv))); r('Net amount', rs(t.n), 'b'); r('Paid now', rs(t.paid)); r('Balance', rs(t.bal));
+    r('Total of products', rs(t.g)); if (t.d) r('Item discount', '- ' + rs(t.d)); if (num(B.x)) r('Extra discount', '- ' + rs(num(B.x))); if (num(B.deliv)) r('Delivery', rs(num(B.deliv))); r('Net amount', rs(t.n), 'b'); r(num(B.qr) ? 'Paid (with ' + rs(num(B.qr)) + ' by QR)' : 'Paid now', rs(t.paid)); r('Balance', rs(t.bal));
     B.lines.forEach(function (l) { if (l._t) l._t.textContent = rs(l.q * l.p - off(l)); if (l._o) l._o.textContent = l.dv ? rs(l.q * l.p) + ' less ' + l.dv + '%' : 'No discount'; });
   }
   function draw() {
@@ -101,13 +101,13 @@
     c1.append(field('Note on the invoice', { value: B.note, area: 1, max: 300, set: function (v) { B.note = v; } }));
     var r2 = el('div', 'r'); r2.append(field('Extra discount (Rs)', { value: B.x ? nf(B.x) : '', ph: '0', mode: 'numeric', set: function (v) { B.x = Math.max(0, num(v)); } }), field('Delivery charges (Rs)', { value: B.deliv ? nf(B.deliv) : '', ph: '0', mode: 'numeric', set: function (v) { B.deliv = Math.max(0, num(v)); } }));
     var s2 = el('div', 's'); ['Cash', 'Card', 'Online transfer'].forEach(function (x) { s2.append(bt(B.pay.m === x ? 'on' : '', x, function () { B.pay.m = x; B.st = ''; save(); draw(); })); });
-    payF = field('Paid now (Rs)', { value: B.pay.amt ? nf(B.pay.amt) : '', ph: '0', mode: 'numeric', set: function (v) { B.pay.amt = Math.max(0, num(v)); } }); var fl = bt('o', 'Paid in full', function () { B.pay.amt = tot().n; B.st = ''; save(); draw(); }), r3 = el('div', 'r'); fl.style.alignSelf = 'end'; r3.append(payF, fl);
+    payF = field('Paid now (Rs)', { value: B.pay.amt ? nf(B.pay.amt) : '', ph: '0', mode: 'numeric', set: function (v) { B.pay.amt = Math.max(0, num(v)); } }); var fl = bt('o', 'Paid in full', function () { B.pay.amt = Math.max(0, tot().n - num(B.qr)); B.st = ''; save(); draw(); }), r3 = el('div', 'r'); fl.style.alignSelf = 'end'; r3.append(payF, fl);
     zz = el('div', 'z'); c2.append(el('h3', '', 'Payment'), r2, s2, r3, field('Salesman', { value: B.by, max: 40, set: function (v) { B.by = v; put('sf_by', v); } }), zz); sums(); stat();
   }
   function stat() {
     foot.textContent = '';
     if (B.st) foot.append(el('div', 'sn' + (B.st === 'in' ? ' ok' : ''), B.st === 'in' ? 'Sent to the showroom system. Umar adds the payment proof and saves it.' : B.st === 'wait' ? 'Not sent yet. It will be sent by itself when the internet is back.' : 'Printed. Please enter this bill in the showroom system.'));
-    foot.append(bt('p', B.rev ? 'Print again' : 'Print invoice', print)); if (B.rev) foot.append(bt('o', 'Send on WhatsApp', share));
+    foot.append(bt('p', B.rev ? 'Print again' : 'Print invoice', print)); if (B.lines.length && tot().bal >= 1) foot.append(bt('o', 'Show QR to pay', showQr)); if (B.rev) foot.append(bt('o', 'Send on WhatsApp', share));
     var c = 0, nb = bt('o', B.rev ? 'New invoice' : 'Clear', function () { if (B.lines.length && !B.rev && !c) { c = 1; nb.textContent = 'Tap again to clear'; return; } B = fresh(); save(); draw(); if (ov.dataset.p) close(); }); foot.append(nb);
   }
   function open() {
@@ -173,7 +173,7 @@
     var tb = add(p, 'table'), hr = add(add(tb, 'thead'), 'tr'); ['#', 'Description', 'Price (Rs)', 'Qty', 'Discount', 'Net (Rs)'].forEach(function (x) { add(hr, 'th', '', x); }); var bd = add(tb, 'tbody');
     B.lines.forEach(function (l, n) { var r = add(bd, 'tr'); add(r, 'td', '', n + 1); var d = add(r, 'td', '', l.n); if (l.z) add(d, 'small', '', l.z); add(r, 'td', '', nf(l.p)); add(r, 'td', '', l.q); var o = add(r, 'td', '', off(l) ? '- ' + nf(off(l)) : ''); if (off(l)) add(o, 'small', '', l.dv + '% off'); add(r, 'td', '', nf(l.q * l.p - off(l))); });
     var u = add(p, 'div', 'u'), u1 = add(u, 'div'), v = add(u, 'div', 'v'), row = function (x, y, c) { add(v, 'span', c, x); add(v, 'span', c, y).style.textAlign = 'right'; };
-    add(u1, 'h4', '', 'Amount in words'); add(u1, 'p', 'wd', 'Rupees ' + words(t.n) + ' Only'); add(u1, 'h4', '', 'Payment received'); add(u1, 'p', '', t.paid ? rs(t.paid) + ' by ' + B.pay.m.toLowerCase() : 'No payment received yet.'); if (B.note.trim()) { add(u1, 'h4', '', 'Note'); add(u1, 'p', '', B.note.trim()); }
+    add(u1, 'h4', '', 'Amount in words'); add(u1, 'p', 'wd', 'Rupees ' + words(t.n) + ' Only'); add(u1, 'h4', '', 'Payment received'); add(u1, 'p', '', t.paid ? [t.paid - num(B.qr) >= 1 ? rs(t.paid - num(B.qr)) + ' by ' + B.pay.m.toLowerCase() : '', num(B.qr) ? rs(num(B.qr)) + ' by bank transfer (QR code)' : ''].filter(Boolean).join(' \u00b7 ') : 'No payment received yet.'); if (B.note.trim()) { add(u1, 'h4', '', 'Note'); add(u1, 'p', '', B.note.trim()); }
     row('Subtotal', nf(t.g)); if (t.d) row('Item discounts', '- ' + nf(t.d)); if (num(B.x)) row('Extra discount', '- ' + nf(num(B.x))); if (num(B.deliv)) row('Delivery charges', nf(num(B.deliv))); row('Net amount', rs(t.n), 't'); if (t.paid) row('Amount paid', '- ' + nf(t.paid)); row('Balance due', rs(t.bal), 'd');
     var k = sh.bank; if (k && t.bal >= 1) { var q = add(p, 'div', 'bk'), q1 = add(q, 'div'); add(q1, 'h4', '', 'Pay by bank transfer'); add(q1, 'b', '', k.title || ''); add(q1, 'p', '', k.bank || ''); if (k.acno) add(q1, 'p', '', 'Account no.  ' + k.acno); if (k.iban) add(q1, 'p', '', 'IBAN  ' + k.iban);
       var tx = raast(k.iban, t.bal); if (tx && window.qrcode) { try { var z = window.qrcode(0, 'M'); z.addData(tx); z.make(); var q2 = add(q, 'div', 'qr'), im = add(q2, 'img'); im.src = z.createDataURL(6, 0); im.alt = ''; add(q2, 'div', '', 'Scan to pay ' + rs(t.bal)); p.dataset.qr = tx; } catch (e) {} } }
@@ -183,15 +183,25 @@
   }
   async function print() {
     var bad = 0; [[nameF, B.cust.name], [phoneF, B.cust.phone]].forEach(function (x) { if (x[0] && !String(x[1]).trim()) { x[0].i.classList.add('e'); if (!bad++) x[0].i.scrollIntoView({ block: 'center' }); } });
-    if (!B.lines.length) { T.toast('Add a product first.'); return; } if (B.lines.some(function (l) { return !l.p; })) { T.toast('One product has no price. Write the price first.'); return; } if (bad) { T.toast('Write the customer name and phone first.'); return; } if (num(B.pay.amt) > tot().n) { T.toast('Paid amount is more than the bill.'); return; }
+    if (!B.lines.length) { T.toast('Add a product first.'); return; } if (B.lines.some(function (l) { return !l.p; })) { T.toast('One product has no price. Write the price first.'); return; } if (bad) { T.toast('Write the customer name and phone first.'); return; } if (num(B.pay.amt) + num(B.qr) > tot().n) { T.toast('Paid amount is more than the bill.'); return; }
     if (tot().bal >= 1) try { await qrLib(); } catch (e) {}
     D.querySelectorAll('.tmy').forEach(function (x) { x.remove(); }); var p = paper(), old = D.title; D.body.append(p); D.title = 'Invoice ' + B.no; D.documentElement.classList.add('tmP');
     if (!B.st || B.st === 'hand') { B.rev++; B.st = 'wait'; save(); var q = get('sf_billq') || {}; q[B.id] = pack(); put('sf_billq', q); send(); }
-    var done = function () { D.title = old; stat(); }; addEventListener('afterprint', done, { once: true });
+    var first = B.rev === 1 && tot().bal >= 1, done = function () { D.title = old; stat(); if (first) { first = false; showQr(); } }; addEventListener('afterprint', done, { once: true });
     if (p.querySelector('img')) await p.querySelector('img').decode().catch(function () {});
     window.print(); ov.dataset.p = 1; setTimeout(done, 1500);
   }
-  function pack() { var t = tot(); return { id: B.id, no: B.no, rev: B.rev, date: B.date, by: B.by, cust: B.cust, lines: B.lines.map(function (l) { return { s: l.s, l: l.l, k: l.k || '', n: l.n, z: l.z, q: l.q, p: l.p, dv: l.dv }; }), x: num(B.x), deliv: num(B.deliv), pay: { m: B.pay.m, amt: t.paid }, take: B.take, pdd: B.take ? '' : B.pdd, note: B.note.trim(), net: t.n }; }
+  /* big QR on the screen: the customer scans it with his bank app, the amount is inside the code */
+  async function showQr() {
+    var t = tot(), k = (T.S.shop || {}).bank, tx = k ? raast(k.iban, t.bal) : ''; if (!B.lines.length || t.bal < 1) return;
+    try { await qrLib(); } catch (e) {} if (!tx || !window.qrcode) { T.toast('The QR code could not open. Check the internet and try again.'); return; }
+    D.querySelectorAll('.tmk').forEach(function (x) { x.remove(); }); var z = window.qrcode(0, 'M'); z.addData(tx); z.make();
+    var w = el('div', 'tmk'), im = el('img'), lg = D.querySelector('header .logo svg, .logo svg'), c = 0, b = el('div', 'bb'), ok = bt('p', 'Money received', function () { if (!c) { c = 1; ok.textContent = 'Money is in our bank? Tap again'; return; } B.qr = num(B.qr) + t.bal; B.st = ''; save(); w.remove(); draw(); T.toast('Paid in full. Print the invoice again.', 5000); });
+    w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', 'Scan to pay'); w.dataset.qr = tx; im.src = z.createDataURL(12, 0); im.alt = 'QR code to pay ' + rs(t.bal); if (lg) w.append(lg.cloneNode(true));
+    w.append(el('h2', '', 'Scan to pay'), el('div', 'am', rs(t.bal)), im, el('p', '', 'Open your bank app and scan this code. If your app does not show the amount, please type it.'), el('p', 'sm', (k.title || '') + ' \u00b7 ' + (k.bank || '')), el('p', 'sm', 'Invoice ' + B.no));
+    b.append(ok, bt('o', 'Close', function () { w.remove(); })); w.append(b); ov.append(w);
+  }
+  function pack() { var t = tot(); return { id: B.id, no: B.no, rev: B.rev, date: B.date, by: B.by, cust: B.cust, lines: B.lines.map(function (l) { return { s: l.s, l: l.l, k: l.k || '', n: l.n, z: l.z, q: l.q, p: l.p, dv: l.dv }; }), x: num(B.x), deliv: num(B.deliv), pay: { m: B.pay.m, amt: Math.max(0, t.paid - num(B.qr)) }, pay2: num(B.qr) ? { m: 'Online transfer', amt: num(B.qr) } : null, take: B.take, pdd: B.take ? '' : B.pdd, note: B.note.trim(), net: t.n }; }
   var going = false;
   async function send() { /* bills wait on the tablet until the shop's server has them */
     if (going) return; going = true; var q = get('sf_billq') || {};
