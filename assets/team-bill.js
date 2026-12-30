@@ -201,7 +201,7 @@
     w.append(el('h2', '', 'Scan to pay'), el('div', 'am', rs(t.bal)), im, el('p', '', 'Open your bank app and scan this code. If your app does not show the amount, please type it.'), el('p', 'sm', (k.title || '') + ' \u00b7 ' + (k.bank || '')), el('p', 'sm', 'Invoice ' + B.no));
     b.append(ok, bt('o', 'Close', function () { w.remove(); })); w.append(b); ov.append(w);
   }
-  function pack() { var t = tot(); return { id: B.id, no: B.no, rev: B.rev, date: B.date, by: B.by, cust: B.cust, lines: B.lines.map(function (l) { return { s: l.s, l: l.l, k: l.k || '', n: l.n, z: l.z, q: l.q, p: l.p, dv: l.dv }; }), x: num(B.x), deliv: num(B.deliv), pay: { m: B.pay.m, amt: Math.max(0, t.paid - num(B.qr)) }, pay2: num(B.qr) ? { m: 'Online transfer', amt: num(B.qr) } : null, take: B.take, pdd: B.take ? '' : B.pdd, note: B.note.trim(), net: t.n }; }
+  function pack() { var t = tot(), qr = Math.min(num(B.qr), t.paid), c1 = Math.max(0, t.paid - qr); return { id: B.id, no: B.no, rev: B.rev, date: B.date, by: B.by, cust: B.cust, lines: B.lines.map(function (l) { return { s: l.s, l: l.l, k: l.k || '', n: l.n, z: l.z, q: l.q, p: l.p, dv: l.dv }; }), x: num(B.x), deliv: num(B.deliv), pay: c1 ? { m: B.pay.m, amt: c1 } : { m: qr ? 'Online transfer' : B.pay.m, amt: qr }, pay2: c1 && qr ? { m: 'Online transfer', amt: qr } : null, take: B.take, pdd: B.take ? '' : B.pdd, note: [B.note.trim(), c1 && qr ? 'Paid ' + rs(c1) + ' ' + B.pay.m.toLowerCase() + ' and ' + rs(qr) + ' by QR.' : ''].filter(Boolean).join(' '), net: t.n }; }
   var going = false;
   async function send() { /* bills wait on the tablet until the shop's server has them */
     if (going) return; going = true; var q = get('sf_billq') || {};
