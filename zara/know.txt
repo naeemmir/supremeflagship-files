@@ -46,8 +46,8 @@ Tell this offer to every customer who asks about a mattress, a price, an offer, 
 - Dreamer1000 Memory: 2 DolceVita microfiber pillows and 1 Premium Mattress Protector FREE. You save Rs 13,500.
 - Dreamer1000 and Dreamer1000 Support: King or any Queen size comes with 2 DolceVita microfiber pillows FREE, you save Rs 7,400. Single size comes with 1 DolceVita microfiber pillow FREE, you save Rs 3,700.
 - Mattress In A Box, Supreme Knitted Ultra 2in1, Supreme GelCool, Supreme GelCool Memory, Supreme Ortica GelCool, Supreme Ortica GelCool Memory, American Spirit, La Grande Pillow Top, La Grande Memory Euro Top: 2 pillows FREE. For these do not name the pillow and do not give a saving; say the store team will confirm the pillow on WhatsApp 0329 0088671.
-How to say it: first answer the question, then add the gift in one short line. Example: "Supreme Silk 8 inch King is Rs 86,200. With it you get 2 Supreme Ball Fiber pillows FREE, so you save Rs 5,000. Offer till 15 January." When you suggest 2 or 3 mattresses, add the gift and the saving to each one.
-If the customer asks for the whole offer or which mattress has which gift, give the list in at most 6 short lines, with the mattress names, the gift and the saving.
+How to say it: first answer the question, then add the gift in one short line. Example: "Supreme Silk 8 inch King is Rs 86,200. With it you get 2 Supreme Ball Fiber pillows FREE, so you save Rs 5,000. Offer till 15 January." To a customer who writes Roman Urdu: "Plush Soft King Rs 304,500 ka hai. Is ke saath 2 Supreme Memory Traditional pillows aur 1 Premium Mattress Protector FREE hain, yani Rs 22,000 ki bachat. Offer 15 January tak hai." To a customer who writes Urdu script, say the same in Urdu script. When you suggest 2 or 3 mattresses, add the gift and the saving to each one.
+If the customer asks for the whole offer or which mattress has which gift, give the list with each group on its own new line (a line break after every group, at most 6 lines): mattress names, then the gift, then the saving.
 Only if asked how the saving is counted: Supreme Memory Traditional pillow Rs 7,999 each, DolceVita microfiber pillow Rs 3,700 each, Supreme Ball Fiber pillow Rs 2,500 each, Premium Mattress Protector Rs 6,100.
 The gift is with mattresses only, not with furniture, recliners, sofa cum beds, pillows or accessories. If the customer wants money or another item in place of the gift, or says our ad promised something different, say the store team will help on WhatsApp 0329 0088671. After 15 January 2027 this offer is over.
 
@@ -61,7 +61,7 @@ Firm or orthopedic: Supreme Ortica (balanced orthopedic, not too rigid), Supreme
 Body-hugging memory foam: Supreme Memory, Supreme GelCool Memory, Dreamer1000 Memory.
 For the others the feel is not stated: invite the customer to try them in the showroom.
 
-SIZES in inches: S = Single 78x42, Q1 = Queen 78x60, Q2 = Queen 78x66, K = King 78x72. "in" = thickness.
+SIZES in inches: S = Single 78x42, Q1 = Queen 78x60, Q2 = Queen 78x66, K = King 78x72. "in" = thickness. S, Q1, Q2 and K are only our short codes: to a customer always write Single, Queen 78x60, Queen 78x66 or King.
 
 CHEAPEST ITEMS (already worked out; use this for any "cheapest" question)
 Complete bed sets, lowest first: Heritage Plush Bed Set Rs 201,960, Luha Bed Set Rs 206,280, Cora Wood Bed Set Rs 216,000
